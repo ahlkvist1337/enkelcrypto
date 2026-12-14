@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ShareButtons } from "@/components/ShareButtons";
 import { Report } from "@/hooks/useCryptoData";
-import { ReadingTime, ReportQuickRead, ReportBody } from "@/components/ReportReading";
+import { ReadingTime, ReportBody } from "@/components/ReportReading";
 import { GuideRecommendation } from "@/components/GuideRecommendation";
 
 interface DailyReportProps {
@@ -73,7 +73,7 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
           {report.title}
         </h2>
 
-        <ReportQuickRead content={report.content} />
+        
         <ReportBody content={report.content} />
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
           <ShareButtons title={report.title} url={`https://enkelcrypto.se/rapport/daily/${report.date}`} />

@@ -1,4 +1,4 @@
-import { ReadingTime, ReportQuickRead, ReportBody } from "@/components/ReportReading";
+import { ReadingTime, ReportBody } from "@/components/ReportReading";
 import { GuideRecommendation } from "@/components/GuideRecommendation";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { formatSwedishDate, formatWeekRange } from "@/lib/dates";
@@ -92,7 +92,7 @@ const WeeklyReports = () => {
                         <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                           {report.title}
                         </h2>
-                        <ReportQuickRead content={report.content} />
+                        
                         <ReportBody content={report.content} />
                         <GuideRecommendation content={report.title + " " + report.content} />
                       </div>

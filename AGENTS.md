@@ -11,4 +11,4 @@
 
 - Keep calculator controls compact and use a two-column interior only when the available width supports it; preserve conversion logic and accessible touch targets.
 
-- Use flat lists and tables with hairline rules, IBM Plex Sans with Plex Mono for numbers, and violet only for the logo and text links; avoid card grids, badges, icon boxes, emojis and arrow icons so the site does not look template-generated.
+- Use flat lists and tables with hairline rules, IBM Plex Sans with Plex Mono for numbers, and violet only for the logo and dark amber for text links and labels; avoid card grids, badges, icon boxes, emojis and arrow icons so the site does not look template-generated.

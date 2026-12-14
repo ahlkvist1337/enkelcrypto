@@ -18,7 +18,7 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 240 6% 10%;
 
-    --primary: 262 56% 48%;
+    --primary: 32 81% 29%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 240 5% 94%;
@@ -41,11 +41,11 @@ All colors MUST be HSL.
 
     --border: 240 5% 87%;
     --input: 240 5% 82%;
-    --ring: 262 56% 48%;
+    --ring: 32 81% 29%;
 
     --radius: 0.25rem;
 
-    --chart-1: 258 72% 52%;
+    --chart-1: 32 81% 35%;
     --chart-2: 152 65% 34%;
     --chart-3: 0 84% 60%;
     --chart-4: 38 92% 50%;
@@ -62,7 +62,7 @@ All colors MUST be HSL.
     --popover: 240 5% 10%;
     --popover-foreground: 40 10% 92%;
 
-    --primary: 262 85% 76%;
+    --primary: 38 75% 60%;
     --primary-foreground: 240 12% 6%;
 
     --secondary: 240 4% 15%;
@@ -85,9 +85,9 @@ All colors MUST be HSL.
 
     --border: 240 4% 18%;
     --input: 240 4% 24%;
-    --ring: 262 85% 76%;
+    --ring: 38 75% 60%;
 
-    --chart-1: 258 88% 76%;
+    --chart-1: 38 75% 60%;
     --chart-2: 142 71% 45%;
     --chart-3: 0 62% 50%;
     --chart-4: 38 92% 50%;

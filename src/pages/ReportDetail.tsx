@@ -12,7 +12,7 @@ import { ArrowLeft, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import { ReadingTime, ReportQuickRead, ReportBody } from "@/components/ReportReading";
+import { ReadingTime, ReportBody } from "@/components/ReportReading";
 import { GuideRecommendation } from "@/components/GuideRecommendation";
 
 const ReportDetail = () => {
@@ -129,7 +129,7 @@ const ReportDetail = () => {
                       {report.title}
                     </h1>
 
-                    <ReportQuickRead content={report.content} />
+                    
                     <ReportBody content={report.content} />
                     <GuideRecommendation content={report.title + " " + report.content} />
                   </div>
