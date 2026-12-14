@@ -34,8 +34,8 @@ export const Header = () => {
       </div>
       <div className="flex items-center justify-between gap-6 pt-5 md:pt-6">
         <NavLink to="/" className="flex shrink-0 items-center gap-3" aria-label="EnkelCrypto, till startsidan">
-          <div className="brand-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-md"><span className="text-xl font-bold">₿</span></div>
-          <span className="whitespace-nowrap text-[26px] font-semibold tracking-[-0.03em] md:text-[30px]">EnkelCrypto</span>
+          <div className="brand-mark flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px]"><span className="relative text-[22px] font-bold leading-none">₿</span></div>
+          <span className="flex flex-col leading-none"><span className="whitespace-nowrap text-[26px] font-semibold tracking-[-0.035em] md:text-[30px]">Enkel<span className="text-primary">Crypto</span></span><span className="num mt-1.5 hidden text-[10.5px] uppercase tracking-[0.18em] text-muted-foreground sm:block">Kryptomarknaden på svenska</span></span>
         </NavLink>
         <div className="flex items-center gap-1">
           <ThemeToggle />

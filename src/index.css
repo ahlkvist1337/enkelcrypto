@@ -112,7 +112,8 @@ All colors MUST be HSL.
   a { text-underline-offset: 3px; }
 }
 @layer components {
-  .brand-mark { background: hsl(262 83% 65%); color: hsl(0 0% 100%); }
+  .brand-mark { position: relative; background: linear-gradient(135deg, hsl(262 83% 68%), hsl(262 70% 48%)); color: hsl(0 0% 100%); box-shadow: inset 0 1px 0 hsl(0 0% 100% / .35), 0 6px 18px -6px hsl(262 83% 55% / .7); }
+  .brand-mark::after { content: ""; position: absolute; inset: 3px; border-radius: inherit; border: 1px solid hsl(0 0% 100% / .22); }
   .editorial-heading { font-weight: 600; letter-spacing: -0.02em; }
   .num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .paper { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
@@ -133,9 +134,8 @@ All colors MUST be HSL.
   .panel::after { content: ""; position: absolute; top: -1px; left: -1px; width: 2px; height: 18px; background: hsl(var(--primary)); }
   .panel:hover { border-color: hsl(var(--primary) / .45); }
   /* Dark "terminal" band: scopes dark tokens so all children re-theme automatically */
-  .tech-band { --background: 30 8% 8%; --foreground: 40 15% 93%; --card: 30 7% 11%; --card-foreground: 40 15% 93%; --muted: 30 6% 15%; --muted-foreground: 35 8% 64%; --border: 35 10% 22%; --input: 35 10% 28%; --primary: 36 85% 58%; --ring: 36 85% 58%; --accent: 30 6% 16%; --accent-foreground: 40 15% 93%;
-    background-color: hsl(var(--background)); color: hsl(var(--foreground));
-    background-image: radial-gradient(ellipse 60% 80% at 85% 0%, hsl(36 85% 55% / .16), transparent 70%), linear-gradient(hsl(40 15% 93% / .045) 1px, transparent 1px), linear-gradient(90deg, hsl(40 15% 93% / .045) 1px, transparent 1px);
+  .tech-band { background-color: hsl(var(--card));
+    background-image: radial-gradient(ellipse 55% 90% at 88% 0%, hsl(var(--primary) / .14), transparent 70%), linear-gradient(hsl(var(--foreground) / .05) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground) / .05) 1px, transparent 1px);
     background-size: 100% 100%, 28px 28px, 28px 28px; }
   .tech-band .text-link { color: hsl(var(--primary)); }
   .ticker-cell { border-left: 1px solid hsl(var(--border)); padding-left: 16px; }
