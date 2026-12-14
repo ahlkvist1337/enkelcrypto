@@ -12,3 +12,5 @@
 - Keep calculator controls compact and use a two-column interior only when the available width supports it; preserve conversion logic and accessible touch targets.
 
 - Use flat lists and tables with hairline rules, IBM Plex Sans with Plex Mono for numbers, and violet only for the logo and dark amber for text links and labels; group content in plain .panel surfaces; avoid card grids, badges, icon boxes, emojis and arrow icons so the site does not look template-generated.
+
+- The masthead and homepage intro share a .tech-band (dark terminal band that re-scopes theme tokens, with grid and amber glow); .panel carries amber corner accents. Keep tech styling in these shared classes, not per component.

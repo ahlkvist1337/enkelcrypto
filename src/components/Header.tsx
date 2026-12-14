@@ -26,7 +26,7 @@ export const Header = () => {
     {isAdmin && <NavLink to="/admin" className="nav-link" activeClassName="nav-active" onClick={close}>Admin</NavLink>}
     {user && <button type="button" className="nav-link text-left" onClick={handleSignOut}>Logga ut</button>}
   </>;
-  return <header className="border-b border-border bg-card">
+  return <header className="tech-band border-b border-border">
     <div className="paper">
       <div className="flex items-center justify-between gap-4 border-b border-border py-2 text-xs text-muted-foreground">
         <span className="first-letter:uppercase">{today}</span>
