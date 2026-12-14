@@ -3,6 +3,7 @@ export interface GuideSection {
   paragraphs?: string[];
   list?: string[];
   terms?: { term: string; definition: string }[];
+  links?: { label: string; url: string }[];
 }
 
 export interface Guide {
@@ -87,11 +88,29 @@ export const guides: Guide[] = [
     slug: "krypto-och-skatt",
     title: "Krypto och skatt i Sverige – enkel guide",
     description:
-      "Så fungerar skatt på kryptovalutor i Sverige: 30 % skatt på vinst, genomsnittsmetoden, K4-blanketten och vad som räknas som försäljning.",
-    updated: "2026-10-24",
+      "Kryptovaluta och skatt i Sverige: 30 % skatt på vinst, 70 % avdrag för förlust, genomsnittsmetoden och bilaga K4 förklarade enkelt.",
+    updated: "2026-12-14",
     intro:
       "Skatteverket ser kryptovalutor som tillgångar, inte som pengar. Det betyder att du ska betala skatt när du gör vinst och att du kan dra av en del av dina förluster. Här är grunderna på enkel svenska. Guiden ersätter inte rådgivning – kontrollera alltid aktuella regler hos Skatteverket.",
     sections: [
+      {
+        heading: "Kryptovaluta och skatt i Sverige – kort svar",
+        paragraphs: [
+          "Om du är privatperson i Sverige ska du normalt redovisa kryptovalutor när du säljer, byter eller betalar med dem. Vinsten beskattas som inkomst av kapital med 30 procent. Om du gjort en förlust är den avdragsgill till 70 procent.",
+          "Du redovisar affärerna i bilaga K4, avsnitt D, tillsammans med inkomstdeklarationen. Även ett byte mellan två kryptovalutor ska redovisas – det behövs alltså ingen utbetalning till ditt bankkonto för att skatteregler ska bli aktuella.",
+        ],
+        list: [
+          "Räkna alla belopp i svenska kronor och spara datum, antal, pris och avgifter för varje transaktion.",
+          "Använd genomsnittsmetoden när du köpt samma kryptovaluta vid flera tillfällen.",
+          "Kontrollera underlaget även när en börs eller ett skatteverktyg hjälper dig med beräkningen.",
+        ],
+        links: [
+          {
+            label: "Läs Skatteverkets aktuella vägledning om kryptovalutor",
+            url: "https://www.skatteverket.se/privat/skatter/vardepapper/andratillgangar/kryptovalutor.4.15532c7b1442f256bae11b60.html",
+          },
+        ],
+      },
       {
         heading: "När ska jag betala skatt?",
         paragraphs: ["Du betalar skatt först när du gör dig av med (avyttrar) dina krypto. Det räknas som avyttring när du:"],

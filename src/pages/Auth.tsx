@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { z } from "zod";
+import { SEOHead } from "@/components/SEOHead";
 
 const authSchema = z.object({
   email: z.string().email("Ogiltig e-postadress").max(255, "E-post får max vara 255 tecken"),
@@ -128,8 +129,14 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
-      <Card className="w-full max-w-md p-8">
+    <>
+      <SEOHead
+        title="Logga in eller skapa konto"
+        description="Logga in på EnkelCrypto eller skapa ett konto för att komma åt sajten."
+        canonical="https://enkelcrypto.lovable.app/auth"
+      />
+      <div className="min-h-screen bg-background flex items-center justify-center px-4">
+        <Card className="w-full max-w-md p-8">
         <div className="text-center mb-6">
           <h1 className="text-3xl font-bold text-foreground mb-2">
             {isLogin ? "Logga in" : "Skapa konto"}
@@ -191,7 +198,8 @@ export default function Auth() {
             {isLogin ? "Har du inget konto? Registrera dig här" : "Har du redan ett konto? Logga in här"}
           </button>
         </div>
-      </Card>
-    </div>
+        </Card>
+      </div>
+    </>
   );
 }

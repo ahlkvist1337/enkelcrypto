@@ -15,6 +15,7 @@ import { z } from "zod";
 import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { useQueryClient } from "@tanstack/react-query";
+import { SEOHead } from "@/components/SEOHead";
 
 const affiliateLinkSchema = z.object({
   name: z.string()
@@ -491,6 +492,11 @@ export default function Admin() {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex flex-col">
+        <SEOHead
+          title="Admin – hantera EnkelCrypto"
+          description="Administration för EnkelCrypto: statistik, nyhetsbrev, rapporter, nyheter, börsar och inställningar."
+          canonical="https://enkelcrypto.lovable.app/admin"
+        />
         <Header />
         <div className="flex-grow flex items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -565,6 +571,11 @@ export default function Admin() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <SEOHead
+        title="Admin – hantera EnkelCrypto"
+        description="Administration för EnkelCrypto: statistik, nyhetsbrev, rapporter, nyheter, börsar och inställningar."
+        canonical="https://enkelcrypto.lovable.app/admin"
+      />
       <Header />
       <main className="flex-grow py-12 px-4">
         <div className="max-w-5xl mx-auto space-y-8">

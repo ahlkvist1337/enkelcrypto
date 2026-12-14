@@ -49,6 +49,21 @@ const GuideDetail = () => {
                     {s.list.map((l) => <li key={l}>{l}</li>)}
                   </ul>
                 )}
+                {s.links && (
+                  <p className="text-sm">
+                    {s.links.map((link) => (
+                      <a
+                        key={link.url}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary hover:underline"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </p>
+                )}
                 {s.terms && (
                   <dl className="grid gap-3">
                     {s.terms.map((t) => (
