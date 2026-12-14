@@ -8,6 +8,13 @@
       "when": 1792846144991,
       "tag": "0000_newsletter_subscribers",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797239144064,
+      "tag": "0001_restrict_site_settings_and_migration_progress",
+      "breakpoints": true
     }
   ]
 }
