@@ -21,7 +21,7 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
 
   if (isLoading) {
     return (
-      <Card className="report-feature p-6 md:p-7">
+      <Card className="report-feature py-6 px-0 md:pr-6">
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
             <Skeleton className="h-6 w-24" />
@@ -41,7 +41,7 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
 
   if (!report) {
     return (
-      <Card className="report-feature p-6 md:p-7">
+      <Card className="report-feature py-6 px-0 md:pr-6">
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
             <Badge variant="outline" className="bg-muted text-muted-foreground border-border">
@@ -63,11 +63,11 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
   }
 
   return (
-    <Card className="report-feature p-6 md:p-7">
+    <Card className="report-feature py-6 px-0 md:pr-6">
       <div className="space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
+            <Badge variant="outline" className="rounded-none border-0 bg-transparent p-0 text-xs font-medium uppercase tracking-wider text-muted-foreground">
               Dagens rapport
             </Badge>
             <span className="text-sm text-muted-foreground">

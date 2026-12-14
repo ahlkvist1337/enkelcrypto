@@ -1,4 +1,4 @@
-import { Clock3, ListChecks } from 'lucide-react';
+import { Clock3 } from 'lucide-react';
 import DOMPurify from 'dompurify';
 import { quickRead, readingMinutes } from '@/lib/reading';
 
@@ -9,9 +9,9 @@ export function ReadingTime({ content }: { content: string }) {
 export function ReportQuickRead({ content }: { content: string }) {
   const points = quickRead(content);
   if (!points.length) return null;
-  return <aside aria-label="Snabbkoll" className="border-l-2 border-primary bg-primary/5 p-4">
-    <div className="mb-2 flex items-center gap-2 font-semibold text-foreground"><ListChecks className="h-5 w-5 text-primary" aria-hidden="true" />Snabbkoll</div>
-    <ul className="space-y-2.5 pl-5 list-disc marker:text-primary">{points.map(point => <li key={point} className="text-sm leading-6 text-foreground">{point}</li>)}</ul>
+  return <aside aria-label="Snabbkoll" className="border-y border-border py-5">
+    <div className="mb-2 flex items-center gap-2 font-semibold text-foreground">Snabbkoll</div>
+    <ul className="space-y-2.5 pl-5 list-disc marker:text-muted-foreground">{points.map(point => <li key={point} className="text-sm leading-6 text-foreground">{point}</li>)}</ul>
     <p className="mt-3 text-xs text-muted-foreground">Utvalda meningar ur rapporten. Läs hela sammanhanget nedan.</p>
   </aside>;
 }
@@ -26,7 +26,7 @@ export function ReportBody({ content }: { content: string }) {
     {blocks.map((block, index) => {
       const lines = block.trim().split('\n');
       if (lines.every(line => /^\s*[-•*]\s+/.test(line))) {
-        return <ul key={index} className="list-disc space-y-2 pl-6 marker:text-primary">{lines.map((line, i) => <li key={i} dangerouslySetInnerHTML={{ __html: inline(line.replace(/^\s*[-•*]\s+/, '')) }} />)}</ul>;
+        return <ul key={index} className="list-disc space-y-2 pl-6 marker:text-muted-foreground">{lines.map((line, i) => <li key={i} dangerouslySetInnerHTML={{ __html: inline(line.replace(/^\s*[-•*]\s+/, '')) }} />)}</ul>;
       }
       const heading = block.trim().match(/^(?:#{1,6}\s+(.+)|\*\*([^\n]+)\*\*)$/);
       if (heading) return <h3 key={index} className="pt-2 text-xl font-semibold leading-snug text-foreground">{heading[1] || heading[2]}</h3>;

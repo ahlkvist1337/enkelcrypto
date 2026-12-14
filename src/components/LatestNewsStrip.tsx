@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Newspaper } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useNews } from "@/hooks/useNews";
@@ -20,10 +20,10 @@ export const LatestNewsStrip = () => {
   if (!isLoading && items.length === 0) return null;
 
   return (
-    <section aria-label="Senaste nytt" className="rounded-2xl border border-border bg-card p-5">
+    <section aria-label="Senaste nytt" className="border-t-2 border-foreground bg-transparent px-0 py-6">
       <div className="flex items-center justify-between">
         <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground">
-          <Newspaper className="h-4 w-4" /> Senaste nytt
+          Senaste nytt
         </h2>
         <Link to="/arkiv?tab=nyheter" className="text-sm text-muted-foreground hover:text-primary">
           Alla nyheter

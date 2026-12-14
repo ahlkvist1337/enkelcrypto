@@ -10,3 +10,5 @@
 - Arrange the homepage as report/news, unified market metrics, then chart/calculator sections; retain all content while making reading and market tasks distinct.
 
 - Keep calculator controls compact and use a two-column interior only when the available width supports it; preserve conversion logic and accessible touch targets.
+
+- Use flat neutral report surfaces, rule-separated summaries and inline guide links; avoid decorative icon boxes and tinted navigation pills to keep reading distinct from app controls.

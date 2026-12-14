@@ -1,5 +1,5 @@
 # Roadmap
 
-- [x] Replace the navigation and homepage structure with a new tech-publication layout.
-- [x] Redesign report, news, market metrics and guide presentation together.
-- [x] Check desktop, tablet and mobile in both themes and run existing tests.
+- [x] Remove navigation pills and decorative menu icons.
+- [x] Flatten report summaries and guide recommendations; reduce rounded template styling.
+- [x] Verify navigation, reading surfaces and both themes on desktop and mobile.
