@@ -1,3 +1,5 @@
+import { MarketStrip } from "@/components/MarketStrip";
+import { CryptoCalculator } from "@/components/CryptoCalculator";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -35,6 +37,7 @@ const Index = () => {
               <h1 className="text-2xl md:text-3xl font-bold text-foreground">Kryptonyheter och marknadskurser på enkel svenska</h1>
               <p className="text-muted-foreground">Daglig sammanfattning av bitcoin, ethereum och kryptomarknaden – utan krånglig jargong.</p>
             </div>
+            <MarketStrip data={marketData} isLoading={marketLoading && !marketError} />
             <LatestNewsStrip />
             <DailyReport report={report} isLoading={reportLoading && !reportError} />
             <MarketOverview
@@ -43,6 +46,7 @@ const Index = () => {
               errorMessage={marketError ? (marketErrorObj instanceof Error ? marketErrorObj.message : 'Okänt fel') : undefined}
               onRetry={marketError ? () => refetchMarket() : undefined}
             />
+            <CryptoCalculator data={marketData} isLoading={marketLoading && !marketError} />
             <PriceChart />
             <WinnersLosers movers={movers} isLoading={moversLoading && !moversError} />
             <NewsletterSignup />

@@ -1,3 +1,4 @@
+import { GuideRecommendation } from "@/components/GuideRecommendation";
 import { formatSwedishDate } from "@/lib/dates";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { Header } from "@/components/Header";
@@ -199,6 +200,7 @@ const NewsDetail = () => {
                         </p>
                       ))}
                     </div>
+                    <GuideRecommendation content={news.title + " " + (news.full_content || news.summary)} />
                   </article>
                 </Card>
               ) : (

@@ -1,3 +1,5 @@
+import { ReadingTime, ReportQuickRead, ReportBody } from "@/components/ReportReading";
+import { GuideRecommendation } from "@/components/GuideRecommendation";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { formatSwedishDate, formatWeekRange } from "@/lib/dates";
 import { Header } from "@/components/Header";
@@ -76,24 +78,23 @@ const WeeklyReports = () => {
                     <Card key={report.id} className="p-6 hover:shadow-lg transition-shadow">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between flex-wrap gap-4">
-                          <div className="flex items-center space-x-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20">
                               Veckorapport
                             </Badge>
                             <span className="text-sm text-muted-foreground">
                               {formatWeekRange(report.date)}
                             </span>
+                            <ReadingTime content={report.content} />
                           </div>
                           <ShareButtons title={report.title} url={`https://enkelcrypto.se/rapport/weekly/${report.date}`} />
                         </div>
                         <h2 className="text-2xl md:text-3xl font-bold text-foreground">
                           {report.title}
                         </h2>
-                        <div className="prose prose-slate max-w-none">
-                          <div className="text-foreground/90 leading-relaxed whitespace-pre-wrap">
-                            {report.content}
-                          </div>
-                        </div>
+                        <ReportQuickRead content={report.content} />
+                        <ReportBody content={report.content} />
+                        <GuideRecommendation content={report.title + " " + report.content} />
                       </div>
                     </Card>
                   ))

@@ -12,7 +12,8 @@ import { ArrowLeft, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import DOMPurify from "dompurify";
+import { ReadingTime, ReportQuickRead, ReportBody } from "@/components/ReportReading";
+import { GuideRecommendation } from "@/components/GuideRecommendation";
 
 const ReportDetail = () => {
   const { date, type = "daily" } = useParams<{ date: string; type?: string }>();
@@ -34,12 +35,6 @@ const ReportDetail = () => {
     },
     enabled: !!date,
   });
-
-  const formatContent = (content: string) => {
-    const withStrong = content.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    // Sanitize output to prevent XSS attacks
-    return DOMPurify.sanitize(withStrong, { ALLOWED_TAGS: ['strong', 'br', 'p', 'em'] });
-  };
 
   const formattedDate = date ? formatSwedishDate(date) : '';
 
@@ -115,7 +110,7 @@ const ReportDetail = () => {
                 <Card className="p-6 md:p-8">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between flex-wrap gap-4">
-                      <div className="flex items-center space-x-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <Badge 
                           variant="outline" 
                           className={isWeekly 
@@ -128,6 +123,7 @@ const ReportDetail = () => {
                         <span className="text-sm text-muted-foreground">
                           {formattedDate}
                         </span>
+                        <ReadingTime content={report.content} />
                       </div>
                       <ShareButtons title={report.title} url={reportUrl} />
                     </div>
@@ -136,12 +132,9 @@ const ReportDetail = () => {
                       {report.title}
                     </h1>
 
-                    <div className="prose prose-slate max-w-none">
-                      <div 
-                        className="text-foreground/90 leading-relaxed whitespace-pre-wrap"
-                        dangerouslySetInnerHTML={{ __html: formatContent(report.content) }}
-                      />
-                    </div>
+                    <ReportQuickRead content={report.content} />
+                    <ReportBody content={report.content} />
+                    <GuideRecommendation content={report.title + " " + report.content} />
                   </div>
                 </Card>
               )}

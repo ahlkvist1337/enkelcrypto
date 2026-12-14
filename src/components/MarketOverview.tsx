@@ -43,14 +43,14 @@ export const MarketOverview = ({
     );
   }
 
-  if (!marketData && errorMessage) {
+  if (!marketData?.bitcoin || !marketData?.ethereum) {
     return (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-4 md:col-span-3">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
               <p className="text-sm font-medium text-foreground">Kunde inte ladda marknadsdata</p>
-              <p className="text-xs text-muted-foreground break-words">{errorMessage}</p>
+              <p className="text-xs text-muted-foreground break-words">{errorMessage || 'Kurserna är inte tillgängliga just nu.'}</p>
             </div>
             {onRetry && (
               <button

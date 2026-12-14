@@ -4,7 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ShareButtons } from "@/components/ShareButtons";
 import { Report } from "@/hooks/useCryptoData";
-import DOMPurify from "dompurify";
+import { ReadingTime, ReportQuickRead, ReportBody } from "@/components/ReportReading";
+import { GuideRecommendation } from "@/components/GuideRecommendation";
 
 interface DailyReportProps {
   report?: Report;
@@ -17,13 +18,6 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
     month: "long",
     day: "numeric",
   });
-
-  const formatContent = (content: string) => {
-    // Convert **text** to <strong>text</strong> for bold formatting
-    const withStrong = content.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    // Sanitize output to prevent XSS attacks
-    return DOMPurify.sanitize(withStrong, { ALLOWED_TAGS: ['strong', 'br', 'p', 'em'] });
-  };
 
   if (isLoading) {
     return (
@@ -72,13 +66,14 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
     <Card className="p-6 md:p-8">
       <div className="space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-4">
-          <div className="flex items-center space-x-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
               Ny rapport
             </Badge>
             <span className="text-sm text-muted-foreground">
               {formatSwedishDate(report.date)}
             </span>
+            <ReadingTime content={report.content} />
           </div>
           <ShareButtons title={report.title} url={`https://enkelcrypto.se/rapport/daily/${report.date}`} />
         </div>
@@ -87,12 +82,9 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
           {report.title}
         </h2>
 
-        <div className="prose prose-slate max-w-none">
-          <div 
-            className="text-foreground/90 leading-relaxed whitespace-pre-wrap"
-            dangerouslySetInnerHTML={{ __html: formatContent(report.content) }}
-          />
-        </div>
+        <ReportQuickRead content={report.content} />
+        <ReportBody content={report.content} />
+        <GuideRecommendation content={report.title + " " + report.content} />
       </div>
     </Card>
   );
