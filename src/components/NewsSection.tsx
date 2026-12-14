@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useNews, NewsItem } from "@/hooks/useNews";
+import { useNews } from "@/hooks/useNews";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
@@ -31,7 +31,7 @@ export const NewsSection = () => {
     return (
       <div className="space-y-4">
         <h2 className="text-2xl font-bold text-foreground">Senaste Nyheterna</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {[1, 2, 3].map((i) => (
             <Card key={i} className="p-5">
               <div className="space-y-2">
@@ -68,14 +68,14 @@ export const NewsSection = () => {
           Visa alla <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {news.map((item) => (
           <Link key={item.id} to={`/nyhet/${item.slug}`}>
             <Card
-              className="p-5 hover:shadow-md hover:border-primary/30 transition-all cursor-pointer group h-full"
+              className="p-6 border-t-2 border-t-primary/40 hover:border-primary/70 transition-colors cursor-pointer group h-full"
             >
               {item.image_url && (
-                <div className="mb-3 -mx-5 -mt-5 overflow-hidden rounded-t-lg">
+                <div className="mb-4 -mx-6 -mt-6 overflow-hidden rounded-t-lg">
                   <img
                     src={item.image_url}
                     alt={item.title}
@@ -87,7 +87,7 @@ export const NewsSection = () => {
                 <p className="text-xs text-muted-foreground">
                   {getTimeAgo(item.created_at)}
                 </p>
-                <h3 className="font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
+                <h3 className="text-lg font-semibold tracking-tight text-foreground leading-tight group-hover:text-primary transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">

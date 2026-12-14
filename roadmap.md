@@ -1,5 +1,5 @@
 # Roadmap
 
-- [x] Replace the editorial palette and typography with the chosen violet/charcoal tech direction.
-- [x] Make the calculator and homepage presentation more compact.
-- [x] Verify desktop/mobile layout, both themes, and existing tests.
+- [x] Replace the navigation and homepage structure with a new tech-publication layout.
+- [x] Redesign report, news, market metrics and guide presentation together.
+- [x] Check desktop, tablet and mobile in both themes and run existing tests.

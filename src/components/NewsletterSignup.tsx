@@ -47,7 +47,7 @@ export const NewsletterSignup = () => {
             <Check className="h-5 w-5" /> Tack! Du är nu prenumerant.
           </div>
         ) : (
-          <form onSubmit={submit} className="flex flex-col sm:flex-row gap-2 md:w-[420px]">
+          <form onSubmit={submit} className="flex flex-col sm:flex-row gap-2 md:w-[360px] md:max-w-[45%]">
             <Input
               type="email"
               required

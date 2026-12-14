@@ -21,7 +21,7 @@ export const MarketOverview = ({
 }: MarketOverviewProps) => {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border mb-5">
         {[1, 2, 3].map((i) => (
           <Card key={i} className="p-4">
             <div className="space-y-2">
@@ -45,7 +45,7 @@ export const MarketOverview = ({
 
   if (!marketData?.bitcoin || !marketData?.ethereum) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border mb-5">
         <Card className="p-4 md:col-span-3">
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
@@ -83,7 +83,7 @@ export const MarketOverview = ({
       change24h: marketData.ethereum.change24h,
     },
     {
-      name: "Total Market Cap",
+      name: "Totalt marknadsvärde",
       symbol: "",
       price: `${(marketData.marketCap / 1_000_000_000_000).toFixed(2)}T kr`,
       change24h: 0,
@@ -91,9 +91,9 @@ export const MarketOverview = ({
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border mb-5">
       {data.map((item) => (
-        <Card key={item.symbol || item.name} className="p-4 hover:shadow-lg transition-shadow">
+        <Card key={item.symbol || item.name} className="rounded-none border-0 bg-transparent p-5 shadow-none">
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div>
@@ -113,7 +113,7 @@ export const MarketOverview = ({
               )}
             </div>
             <div className="space-y-1">
-              <p className="text-2xl font-bold text-foreground">{item.price}</p>
+              <p className="text-2xl font-semibold tracking-tight text-foreground">{item.price}</p>
               {item.change24h !== 0 && (
                 <p
                   className={`text-sm font-medium ${

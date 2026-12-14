@@ -21,7 +21,7 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
 
   if (isLoading) {
     return (
-      <Card className="p-5 md:p-6 border-t-2 border-t-primary/60">
+      <Card className="report-feature p-6 md:p-7">
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
             <Skeleton className="h-6 w-24" />
@@ -41,7 +41,7 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
 
   if (!report) {
     return (
-      <Card className="p-5 md:p-6 border-t-2 border-t-primary/60">
+      <Card className="report-feature p-6 md:p-7">
         <div className="space-y-4">
           <div className="flex items-center space-x-2">
             <Badge variant="outline" className="bg-muted text-muted-foreground border-border">
@@ -50,7 +50,7 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
             <span className="text-sm text-muted-foreground">{today}</span>
           </div>
           
-          <h2 className="editorial-heading text-2xl md:text-3xl font-semibold text-foreground">
+          <h2 className="editorial-heading text-2xl md:text-[32px] leading-tight font-semibold text-foreground">
             Dagens Kryptorapport
           </h2>
           
@@ -63,12 +63,12 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
   }
 
   return (
-    <Card className="p-5 md:p-6 border-t-2 border-t-primary/60">
+    <Card className="report-feature p-6 md:p-7">
       <div className="space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
-              Ny rapport
+              Dagens rapport
             </Badge>
             <span className="text-sm text-muted-foreground">
               {formatSwedishDate(report.date)}
@@ -78,7 +78,7 @@ export const DailyReport = ({ report, isLoading }: DailyReportProps) => {
           <ShareButtons title={report.title} url={`https://enkelcrypto.se/rapport/daily/${report.date}`} />
         </div>
         
-        <h2 className="editorial-heading text-2xl md:text-3xl font-semibold text-foreground">
+        <h2 className="editorial-heading text-2xl md:text-[32px] leading-tight font-semibold text-foreground">
           {report.title}
         </h2>
 

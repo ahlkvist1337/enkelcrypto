@@ -9,8 +9,8 @@ export function ReadingTime({ content }: { content: string }) {
 export function ReportQuickRead({ content }: { content: string }) {
   const points = quickRead(content);
   if (!points.length) return null;
-  return <aside aria-label="Snabbkoll" className="rounded-xl border border-primary/20 bg-primary/5 p-5 md:p-6">
-    <div className="mb-3 flex items-center gap-2 font-semibold text-foreground"><ListChecks className="h-5 w-5 text-primary" aria-hidden="true" />Snabbkoll</div>
+  return <aside aria-label="Snabbkoll" className="border-l-2 border-primary bg-primary/5 p-4">
+    <div className="mb-2 flex items-center gap-2 font-semibold text-foreground"><ListChecks className="h-5 w-5 text-primary" aria-hidden="true" />Snabbkoll</div>
     <ul className="space-y-2.5 pl-5 list-disc marker:text-primary">{points.map(point => <li key={point} className="text-sm leading-6 text-foreground">{point}</li>)}</ul>
     <p className="mt-3 text-xs text-muted-foreground">Utvalda meningar ur rapporten. Läs hela sammanhanget nedan.</p>
   </aside>;
@@ -22,7 +22,7 @@ function inline(text: string) {
 
 export function ReportBody({ content }: { content: string }) {
   const blocks = content.split(/\n\s*\n/).filter(block => block.trim());
-  return <div className="mx-auto max-w-[70ch] space-y-6 text-base leading-8 text-foreground">
+  return <div className="mx-auto max-w-[70ch] space-y-5 text-sm leading-7 text-foreground">
     {blocks.map((block, index) => {
       const lines = block.trim().split('\n');
       if (lines.every(line => /^\s*[-•*]\s+/.test(line))) {

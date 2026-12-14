@@ -24,7 +24,7 @@ export const Footer = () => {
             <p className="text-sm text-muted-foreground">
               Daglig kryptosammanfattning på enkel svenska.
             </p>
-            <div className="flex gap-4 text-sm">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
               <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">Hem</Link>
               <Link to="/arkiv" className="text-muted-foreground hover:text-primary transition-colors">Arkiv</Link>
               <Link to="/veckorapporter" className="text-muted-foreground hover:text-primary transition-colors">Veckorapporter</Link>

@@ -8,7 +8,7 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 240 12% 97%;
+    --background: 240 18% 96%;
     --foreground: 240 14% 13%;
 
     --card: 0 0% 100%;
@@ -42,7 +42,7 @@ All colors MUST be HSL.
     --input: 240 9% 87%;
     --ring: 258 72% 52%;
 
-    --radius: 0.625rem;
+    --radius: 1rem;
 
     --chart-1: 258 72% 52%;
     --chart-2: 152 65% 34%;
@@ -52,16 +52,16 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 240 12% 6%;
+    --background: 240 18% 5%;
     --foreground: 240 10% 95%;
 
-    --card: 240 10% 10%;
+    --card: 240 14% 9%;
     --card-foreground: 240 10% 95%;
 
     --popover: 240 10% 10%;
     --popover-foreground: 240 10% 95%;
 
-    --primary: 258 88% 76%;
+    --primary: 259 100% 74%;
     --primary-foreground: 240 12% 6%;
 
     --secondary: 240 8% 15%;
@@ -82,7 +82,7 @@ All colors MUST be HSL.
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
 
-    --border: 240 8% 21%;
+    --border: 240 12% 17%;
     --input: 240 8% 21%;
     --ring: 258 88% 76%;
 
@@ -113,6 +113,35 @@ All colors MUST be HSL.
 @layer components {
   .brand-mark { background: hsl(262 83% 65%); color: hsl(0 0% 100%); }
   .editorial-heading { font-family: inherit; font-weight: 600; letter-spacing: -0.03em; }
-  .editorial-tools > div { grid-template-columns: minmax(0, 1fr); }
-  .tech-intro { background: radial-gradient(ellipse at 95% 0%, hsl(var(--primary) / .09), transparent 65%), hsl(var(--card)); }
+  .portal-navigation { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--card) / .96); backdrop-filter: blur(16px); }
+  .portal-navigation-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 24px; }
+  .portal-nav-link { display: flex; align-items: center; gap: 10px; border-radius: 10px; padding: 12px; font-size: 13px; color: hsl(var(--muted-foreground)); transition: background .15s, color .15s; }
+  .portal-nav-link:hover { color: hsl(var(--foreground)); background: hsl(var(--muted)); }
+  .portal-nav-active { background: hsl(var(--primary) / .12); color: hsl(var(--primary)); box-shadow: inset 3px 0 hsl(var(--primary)); }
+  .portal-page { max-width: 1440px; margin: 0 auto; padding: 32px; }
+  .portal-masthead { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding: 8px 0 32px; }
+  .portal-eyebrow { display: flex; align-items: center; gap: 8px; font-family: ui-monospace, monospace; font-size: 10px; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; color: hsl(var(--muted-foreground)); }
+  .portal-start-link { display: flex; align-items: center; gap: 12px; min-width: 220px; border-bottom: 1px solid hsl(var(--primary) / .4); padding: 16px 0; color: hsl(var(--primary)); font-size: 14px; font-weight: 600; }
+  .portal-section-title { display: flex; justify-content: space-between; align-items: center; margin: 32px 0 16px; }
+  .report-feature { position: relative; overflow: hidden; border: 1px solid hsl(var(--primary) / .25); background: radial-gradient(ellipse at 100% 0%, hsl(var(--primary) / .16), transparent 70%), hsl(var(--card)); box-shadow: none; }
+  .calculator-shell { container-type: inline-size; }
+  @container (min-width: 480px) { .calculator-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .portal-newsletter { margin: 32px 0; }
+  .portal-newsletter > div { padding: 32px; background: hsl(var(--foreground)); color: hsl(var(--background)); border: 0; }
+  .portal-newsletter h2, .portal-newsletter p { color: inherit; }
+  .portal-newsletter p { opacity: .7; }
+  .portal-newsletter input { color: hsl(var(--foreground)); }
+  @media (min-width: 1024px) {
+    .portal-navigation { position: fixed; inset: 0 auto 0 0; width: 200px; height: 100dvh; border-bottom: 0; border-right: 1px solid hsl(var(--border)); }
+    .portal-navigation-inner { height: 100%; flex-direction: column; align-items: stretch; padding: 28px 16px; }
+    .portal-navigation ~ main, .portal-navigation ~ footer { margin-left: 200px; width: calc(100% - 200px); }
+    .portal-page { padding: 36px; }
+  }
+  @media (max-width: 767px) {
+    .portal-navigation-inner { padding: 12px 16px; }
+    .portal-page { padding: 24px 16px; }
+    .portal-masthead { flex-direction: column; align-items: stretch; gap: 8px; padding-bottom: 24px; }
+    .portal-start-link { min-width: 0; }
+    .portal-newsletter > div { padding: 24px; }
+  }
 }

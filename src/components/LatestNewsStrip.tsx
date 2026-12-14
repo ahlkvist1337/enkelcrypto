@@ -20,16 +20,16 @@ export const LatestNewsStrip = () => {
   if (!isLoading && items.length === 0) return null;
 
   return (
-    <section aria-label="Senaste nytt" className="space-y-3">
+    <section aria-label="Senaste nytt" className="rounded-2xl border border-border bg-card p-5">
       <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-primary">
+        <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground">
           <Newspaper className="h-4 w-4" /> Senaste nytt
         </h2>
         <Link to="/arkiv?tab=nyheter" className="text-sm text-muted-foreground hover:text-primary">
           Alla nyheter
         </Link>
       </div>
-      <div className="grid gap-3 md:grid-cols-3">
+      <div className="mt-3 divide-y divide-border">
         {isLoading
           ? [1, 2, 3].map((i) => (
               <Card key={i} className="p-4 space-y-2">
@@ -39,13 +39,13 @@ export const LatestNewsStrip = () => {
               </Card>
             ))
           : items.map((item) => (
-              <Link key={item.id} to={`/nyhet/${item.slug}`} className="group">
-                <Card className="p-4 h-full flex flex-col gap-2 hover:shadow-md hover:border-primary/40 transition-all">
+              <Link key={item.id} to={`/nyhet/${item.slug}`} className="group block py-4">
+                <Card className="border-0 bg-transparent p-0 shadow-none flex flex-col gap-2">
                   <span className="text-xs text-muted-foreground">{timeAgo(item.date)}</span>
-                  <h3 className="text-sm font-semibold leading-snug line-clamp-2 text-foreground group-hover:text-primary transition-colors">
+                  <h3 className="text-base font-semibold leading-snug line-clamp-3 text-foreground group-hover:text-primary transition-colors">
                     {item.title}
                   </h3>
-                  <span className="mt-auto text-xs font-medium text-primary inline-flex items-center gap-1">
+                  <span className="mt-1 text-xs font-medium text-primary inline-flex items-center gap-1">
                     Läs <ArrowRight className="h-3 w-3" />
                   </span>
                 </Card>

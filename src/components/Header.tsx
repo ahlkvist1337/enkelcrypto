@@ -1,175 +1,41 @@
 import { NavLink } from "@/components/NavLink";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, Settings, LogOut } from "lucide-react";
+import { Menu, X, Settings, LogOut, LayoutDashboard, Archive, CalendarDays, BookOpen, Info, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
-import { useNavigate } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
+
+const navigation = [
+  { to: "/", label: "Hem", Icon: LayoutDashboard },
+  { to: "/arkiv", label: "Arkiv", Icon: Archive },
+  { to: "/veckorapporter", label: "Veckorapporter", Icon: CalendarDays },
+  { to: "/guider", label: "Guider", Icon: BookOpen },
+  { to: "/om", label: "Om", Icon: Info },
+];
 
 export const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, isAdmin, signOut } = useAuth();
   const navigate = useNavigate();
-
-  const handleSignOut = async () => {
-    await signOut();
-    navigate("/");
-  };
-
-  return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/85">
-      <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
-          <NavLink to="/" className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-lg brand-mark flex items-center justify-center">
-              <span className="font-bold text-lg">₿</span>
-            </div>
-            <span className="text-xl font-bold text-foreground">EnkelCrypto</span>
-          </NavLink>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
-            <NavLink
-              to="/"
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-            >
-              Hem
-            </NavLink>
-            <NavLink
-              to="/arkiv"
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-            >
-              Arkiv
-            </NavLink>
-            <NavLink
-              to="/veckorapporter"
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-            >
-              Veckorapporter
-            </NavLink>
-            <NavLink
-              to="/guider"
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-            >
-              Guider
-            </NavLink>
-            <NavLink
-              to="/om"
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-            >
-              Om
-            </NavLink>
-            {isAdmin && (
-              <NavLink
-                to="/admin"
-                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary flex items-center gap-1"
-                activeClassName="bg-accent text-primary"
-              >
-                <Settings className="h-4 w-4" />
-                Admin
-              </NavLink>
-            )}
-            <ThemeToggle />
-            {user ? (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleSignOut}
-                className="flex items-center gap-2"
-              >
-                <LogOut className="h-4 w-4" />
-                Logga ut
-              </Button>
-            ) : null}
-          </nav>
-
-          {/* Mobile Menu Button & Theme Toggle */}
-          <div className="md:hidden flex items-center gap-2">
-            <ThemeToggle />
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              <Menu className="h-6 w-6" />
-            </Button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <nav className="md:hidden pb-4 space-y-2">
-            <NavLink
-              to="/"
-              className="block py-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Hem
-            </NavLink>
-            <NavLink
-              to="/arkiv"
-              className="block py-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Arkiv
-            </NavLink>
-            <NavLink
-              to="/veckorapporter"
-              className="block py-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Veckorapporter
-            </NavLink>
-            <NavLink
-              to="/guider"
-              className="block py-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Guider
-            </NavLink>
-            <NavLink
-              to="/om"
-              className="block py-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary"
-              activeClassName="bg-accent text-primary"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              Om
-            </NavLink>
-            {isAdmin && (
-              <NavLink
-                to="/admin"
-                className="block py-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary flex items-center gap-1"
-                activeClassName="bg-accent text-primary"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Settings className="h-4 w-4" />
-                Admin
-              </NavLink>
-            )}
-            {user ? (
-              <button
-                onClick={() => {
-                  handleSignOut();
-                  setMobileMenuOpen(false);
-                }}
-                className="block w-full text-left py-2 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-primary flex items-center gap-1"
-              >
-                <LogOut className="h-4 w-4" />
-                Logga ut
-              </button>
-            ) : null}
-          </nav>
-        )}
+  const handleSignOut = async () => { await signOut(); navigate("/"); };
+  const links = <>{navigation.map(({to, label, Icon}) => <NavLink key={to} to={to} className="portal-nav-link" activeClassName="portal-nav-active" onClick={() => setMobileMenuOpen(false)}><Icon className="h-4 w-4 shrink-0" aria-hidden="true" />{label}</NavLink>)}
+    {isAdmin && <NavLink to="/admin" className="portal-nav-link" activeClassName="portal-nav-active"><Settings className="h-4 w-4" />Admin</NavLink>}
+    {user && <Button variant="ghost" size="sm" onClick={handleSignOut}><LogOut className="h-4 w-4" />Logga ut</Button>}</>;
+  return <header className="portal-navigation">
+    <div className="portal-navigation-inner">
+      <NavLink to="/" className="flex shrink-0 items-center gap-2.5">
+        <div className="brand-mark flex h-9 w-9 shrink-0 items-center lg:h-8 lg:w-8 justify-center rounded-xl"><span className="text-xl font-bold">₿</span></div>
+        <span className="whitespace-nowrap text-lg font-bold tracking-tight lg:text-base">EnkelCrypto</span>
+      </NavLink>
+      <div className="hidden lg:block"><p className="mb-4 mt-12 text-[10px] font-semibold uppercase tracking-[.2em] text-muted-foreground">Utforska</p><nav aria-label="Huvudmeny" className="flex flex-col gap-1.5">{links}</nav></div>
+      <nav aria-label="Huvudmeny" className="hidden md:flex lg:hidden items-center gap-1">{links}</nav>
+      <div className="hidden lg:mt-auto lg:block">
+        <Link to="/guider" className="mb-6 block rounded-xl border border-primary/20 bg-primary/5 p-4"><BookOpen className="mb-3 h-5 w-5 text-primary" /><p className="text-sm font-semibold">Ny inom krypto?</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Börja med våra enkla guider.</p><span className="mt-3 flex items-center gap-2 text-xs font-semibold text-primary">Kom igång <ArrowUpRight className="h-3 w-3" /></span></Link>
+        <div className="flex items-center justify-between border-t border-border pt-4"><span className="text-xs text-muted-foreground">Utseende</span><ThemeToggle /></div>
       </div>
-    </header>
-  );
+      <div className="flex items-center gap-1 lg:hidden"><ThemeToggle /><Button className="md:hidden" variant="ghost" size="icon" aria-label={mobileMenuOpen ? "Stäng meny" : "Öppna meny"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>{mobileMenuOpen ? <X /> : <Menu />}</Button></div>
+    </div>
+    {mobileMenuOpen && <nav aria-label="Mobilmeny" className="grid gap-1 border-t border-border p-3 md:hidden">{links}</nav>}
+  </header>;
 };
