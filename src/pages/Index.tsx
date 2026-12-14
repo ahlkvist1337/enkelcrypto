@@ -24,11 +24,10 @@ const Index = () => {
   const { data: report, isLoading: reportLoading, isError: reportError } = useTodaysReport();
   const { data: movers, isLoading: moversLoading, isError: moversError } = useMarketMovers();
   const { data: marketData, isLoading: marketLoading, isError: marketError, error: marketErrorObj, refetch: refetchMarket } = useCryptoMarketData();
-  return <><SEOHead /><div className="min-h-screen bg-background flex flex-col"><Header />
+  return <><SEOHead /><div className="min-h-screen bg-background flex flex-col"><Header marketStrip={<MarketStrip data={marketData} isLoading={marketLoading && !marketError} />} />
     <main className="flex-grow">
       <div className="tech-band -mt-px border-b border-border">
-        <div className="paper pb-10 pt-5 md:pb-12">
-          <MarketStrip data={marketData} isLoading={marketLoading && !marketError} />
+        <div className="paper">
           <div className="frontpage-intro">
             <h1 className="frontpage-title">Kryptonyheter och marknadskurser <span className="block text-primary">på enkel svenska</span></h1>
             <p className="frontpage-description">Varje morgon går vi igenom vad som hänt med bitcoin, ethereum och resten av marknaden – och skriver ner det viktigaste. <span className="mt-3 block">Är du ny? <Link to="/guider" className="text-link font-medium">Börja med guiderna</Link>.</span></p>

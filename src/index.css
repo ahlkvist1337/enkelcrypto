@@ -126,9 +126,18 @@ All colors MUST be HSL.
   .section-head a:hover { color: hsl(var(--foreground)); text-decoration: underline; }
   .text-link { color: hsl(var(--primary)); text-decoration: underline; text-decoration-color: hsl(var(--primary) / .35); }
   .text-link:hover { text-decoration-color: currentColor; }
-  .nav-link { padding: 14px 0; font-size: 14px; color: hsl(var(--muted-foreground)); }
-  .nav-link:hover { color: hsl(var(--foreground)); }
-  .nav-active { color: hsl(var(--foreground)); font-weight: 500; box-shadow: inset 0 -2px 0 hsl(var(--foreground)); }
+  .nav-link { padding: 10px 12px; border-radius: 4px; font-size: 14px; white-space: nowrap; color: hsl(var(--muted-foreground)); transition: color .15s, background-color .15s; }
+  .nav-link:hover { color: hsl(var(--foreground)); background: hsl(var(--secondary) / .6); }
+  .nav-link:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  .nav-active { color: hsl(var(--primary)); background: hsl(var(--primary) / .08); font-weight: 500; box-shadow: inset 0 -2px 0 hsl(var(--primary)); }
+  .masthead-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 12px; }
+  .masthead-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; order: 3; flex-basis: 100%; border-top: 1px solid hsl(var(--border)); padding-top: 12px; }
+  .masthead-tools { flex-shrink: 0; order: 2; }
+  @media (max-width: 639px) {
+    .masthead-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .masthead-nav .nav-link { padding: 11px 4px; text-align: center; font-size: 13px; }
+  }
+  .masthead-market { border-top: 1px solid hsl(var(--border)); background: hsl(var(--secondary) / .35); }
   .panel { position: relative; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 4px; padding: 20px 22px; box-shadow: 0 1px 2px hsl(var(--foreground) / .04); transition: border-color .2s; }
   .panel::before { content: ""; position: absolute; top: -1px; left: -1px; width: 48px; height: 2px; background: hsl(var(--primary)); box-shadow: 0 0 12px hsl(var(--primary) / .5); }
   .panel::after { content: ""; position: absolute; top: -1px; left: -1px; width: 2px; height: 18px; background: hsl(var(--primary)); }
@@ -137,18 +146,22 @@ All colors MUST be HSL.
   .tech-band { background-color: hsl(var(--card));
     background-image: radial-gradient(ellipse 50% 100% at 100% 0%, hsl(var(--primary) / .07), transparent 75%), linear-gradient(hsl(var(--foreground) / .022) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground) / .022) 1px, transparent 1px);
     background-size: 100% 100%, 40px 40px, 40px 40px; }
-  .frontpage-intro { display: grid; gap: 24px 48px; padding-top: 32px; }
+  .frontpage-intro { max-width: 840px; padding: 36px 0 40px; }
   .frontpage-title { font-size: clamp(30px, 3.5vw, 44px); font-weight: 600; line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
-  .frontpage-description { color: hsl(var(--muted-foreground)); font-size: 15px; line-height: 1.8; max-width: 48ch; }
-  .market-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border-bottom: 1px solid hsl(var(--border)); padding: 0 0 16px; font-size: 13px; }
+  .frontpage-description { margin-top: 18px; color: hsl(var(--muted-foreground)); font-size: 16px; line-height: 1.75; max-width: 72ch; }
+  .market-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 12px 0; font-size: 13px; }
   .market-line-coin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-height: 24px; }
   .market-line-note { color: hsl(var(--muted-foreground)); font-size: 11px; line-height: 1.5; }
   @media (min-width: 768px) {
-    .frontpage-intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; padding-top: 40px; }
-    .frontpage-description { border-left: 1px solid hsl(var(--border)); padding-left: 28px; }
+    .frontpage-intro { padding: 40px 0 44px; }
     .market-line-coin + .market-line-coin { border-left: 1px solid hsl(var(--border)); padding-left: 24px; }
   }
-  @media (min-width: 1024px) { .market-line-note { margin-left: auto; } }
+  @media (min-width: 1024px) {
+    .masthead-main { flex-wrap: nowrap; padding: 22px 0; }
+    .masthead-nav { justify-content: flex-end; order: 2; flex-basis: auto; margin-left: auto; border-top: 0; padding-top: 0; }
+    .masthead-tools { order: 3; }
+    .market-line-note { margin-left: auto; }
+  }
   .tech-band .text-link { color: hsl(var(--primary)); }
   .ticker-cell { border-left: 1px solid hsl(var(--border)); padding-left: 16px; }
   .glow-text { text-shadow: 0 0 24px hsl(var(--primary) / .35); }

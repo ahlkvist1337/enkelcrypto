@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Keep navigation links visible on every screen without a hamburger menu; verified mobile and desktop.
+
 - [x] Remove navigation pills and decorative menu icons.
 - [x] Flatten report summaries and guide recommendations; reduce rounded template styling.
 - [x] Verify navigation, reading surfaces and both themes on desktop and mobile.

@@ -15,4 +15,5 @@
 
 - The masthead and homepage intro share a .tech-band (light card surface with faint grid and amber glow; a dark header was rejected); .panel carries amber corner accents. Keep tech styling in these shared classes, not per component.
 - DonationSection and homepage layout share useDonationSettings and pure donation helpers, so visibility stays consistent without duplicate requests; admin saves invalidate that query. Coffee links allow only HTTPS Ko-fi/Buy Me a Coffee hosts.
-- Keep masthead introduction and price-line presentation in shared index.css classes; use subtle grid texture and a distinct final headline line so the top stays readable across screen sizes.
+- Header accepts an optional marketStrip slot supplied by the homepage's existing query; keep it inside the masthead so presentation adds no market requests on other pages.
+- Keep masthead navigation always visible beside the wordmark where space permits and wrapped beneath it on smaller screens, never behind a menu button; stack homepage title and description in one reading column for a coherent layout.
