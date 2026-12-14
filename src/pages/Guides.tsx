@@ -24,11 +24,11 @@ const Guides = () => (
           <div className="grid gap-5">
             {guides.map((g) => (
               <Link key={g.slug} to={`/guide/${g.slug}`}>
-                <Card className="p-6 md:p-8 hover:shadow-md hover:border-primary/40 transition-all group">
+                <Card className="p-5 md:p-6 hover:shadow-md hover:border-primary/40 transition-all group">
                   <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
                     {g.slug.includes("skatt") ? <Scale className="h-5 w-5" /> : g.slug.includes("ordlista") ? <BookOpen className="h-5 w-5" /> : <Coins className="h-5 w-5" />}
                   </div>
-                  <h2 className="text-xl md:text-2xl font-semibold text-foreground group-hover:text-primary transition-colors">{g.title}</h2>
+                  <h2 className="text-lg md:text-xl font-semibold text-foreground group-hover:text-primary transition-colors">{g.title}</h2>
                   <p className="text-muted-foreground mt-2">{g.description}</p>
                   <span className="text-sm text-primary font-medium inline-flex items-center gap-1 mt-3">
                     Läs guiden <ArrowRight className="w-3 h-3" />
