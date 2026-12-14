@@ -16,7 +16,7 @@ const About = () => {
       <Header />
       <main className="flex-grow">
         <div className="container mx-auto py-8">
-          <Card className="mx-auto max-w-3xl border-0 bg-transparent p-0 shadow-none">
+          <Card className="panel panel-lg mx-auto max-w-3xl">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
               Om EnkelCrypto
             </h1>

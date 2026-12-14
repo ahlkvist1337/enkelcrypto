@@ -10,7 +10,7 @@ export const Footer = () => {
   const latestReports = reportsData?.reports?.slice(0, 3) || [];
 
   return (
-    <footer className="mt-12 border-t-2 border-foreground">
+    <footer className="mt-12 border-t-2 border-foreground bg-card">
       <div className="paper py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}

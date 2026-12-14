@@ -19,10 +19,10 @@ const Guides = () => (
             <h1 className="text-[34px] font-semibold tracking-[-0.025em] text-foreground md:text-[44px]">Guider</h1>
             <p className="mt-3 max-w-2xl text-[17px] leading-7 text-muted-foreground">Tre texter vi tycker att alla bör läsa innan de köper sin första kryptovaluta. Skrivna på enkel svenska och uppdaterade efter svenska regler.</p>
           </div>
-          <ol className="divide-y divide-border border-b border-border">
+          <ol className="panel divide-y divide-border py-0 md:px-8">
             {guides.map((g, index) => (
               <li key={g.slug}>
-                <Link to={`/guide/${g.slug}`} className="group grid gap-2 py-8 md:grid-cols-[64px_1fr]">
+                <Link to={`/guide/${g.slug}`} className="group grid gap-2 py-7 md:grid-cols-[64px_1fr]">
                   <span className="num text-sm text-muted-foreground">0{index + 1}</span>
                   <span>
                     <h2 className="text-xl font-semibold leading-snug tracking-[-0.015em] text-foreground group-hover:underline md:text-2xl">{g.title}</h2>

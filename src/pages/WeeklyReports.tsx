@@ -75,7 +75,7 @@ const WeeklyReports = () => {
               <div className="space-y-4">
                 {reports && reports.length > 0 ? (
                   reports.map((report) => (
-                    <Card key={report.id} className="rounded-none border-0 border-b border-border bg-transparent px-0 py-6 shadow-none group">
+                    <Card key={report.id} className="panel panel-lg group">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between flex-wrap gap-4">
                           <div className="flex flex-wrap items-center gap-2">
@@ -99,7 +99,7 @@ const WeeklyReports = () => {
                     </Card>
                   ))
                 ) : (
-                  <Card className="rounded-none border-0 border-y border-border bg-transparent px-0 py-10 shadow-none">
+                  <Card className="panel py-10">
                     <div className="text-center space-y-2">
                       <p className="text-muted-foreground">
                         Inga veckorapporter tillgängliga ännu.

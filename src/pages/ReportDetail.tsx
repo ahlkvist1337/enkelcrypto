@@ -75,7 +75,7 @@ const ReportDetail = () => {
               )}
 
               {isLoading ? (
-                <Card className="border-0 bg-transparent p-0 shadow-none">
+                <Card className="panel panel-lg">
                   <div className="space-y-4">
                     <div className="flex items-center space-x-2">
                       <Skeleton className="h-6 w-24" />
@@ -91,7 +91,7 @@ const ReportDetail = () => {
                   </div>
                 </Card>
               ) : !report ? (
-                <Card className="border-0 bg-transparent p-0 shadow-none">
+                <Card className="panel panel-lg">
                   <div className="text-center space-y-4">
                     <h1 className="text-2xl font-bold text-foreground">
                       Rapport hittades inte
@@ -107,7 +107,7 @@ const ReportDetail = () => {
                   </div>
                 </Card>
               ) : (
-                <Card className="border-0 bg-transparent p-0 shadow-none">
+                <Card className="panel panel-lg">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between flex-wrap gap-4">
                       <div className="flex flex-wrap items-center gap-2">

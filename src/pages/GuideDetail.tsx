@@ -31,7 +31,7 @@ const GuideDetail = () => {
       <div className="min-h-screen bg-background flex flex-col">
         <Header />
         <main className="flex-grow container mx-auto py-8">
-          <article className="max-w-3xl mx-auto space-y-8">
+          <article className="panel panel-lg max-w-3xl mx-auto space-y-8">
             <header className="space-y-3">
               <Link to="/guider" className="text-sm text-primary hover:underline">← Alla guider</Link>
               <h1 className="text-3xl md:text-4xl font-bold text-foreground">{guide.title}</h1>

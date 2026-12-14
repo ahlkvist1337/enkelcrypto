@@ -110,7 +110,7 @@ const NewsDetail = () => {
               )}
 
               {isLoading ? (
-                <Card className="border-0 bg-transparent p-0 shadow-none">
+                <Card className="panel panel-lg">
                   <div className="space-y-4">
                     <Skeleton className="h-48 w-full rounded-lg" />
                     <div className="flex items-center space-x-2">
@@ -128,7 +128,7 @@ const NewsDetail = () => {
                   </div>
                 </Card>
               ) : news ? (
-                <Card className="border-0 bg-transparent p-0 shadow-none">
+                <Card className="panel panel-lg">
                   <article className="space-y-6">
                     {news.image_url && (
                       <img 

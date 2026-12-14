@@ -78,7 +78,7 @@ const Archive = () => {
                 <TabsTrigger value="nyheter" className="rounded-none bg-transparent px-0 pb-2.5 text-[15px] shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-2px_0_hsl(var(--foreground))]">Nyheter</TabsTrigger>
               </TabsList>
               
-              <TabsContent value="rapporter">
+              <TabsContent value="rapporter" className="panel mt-4 py-2 md:px-7">
                 {error && (
                   <Alert variant="destructive" className="mb-6">
                     <AlertCircle className="h-4 w-4" />
@@ -173,7 +173,7 @@ const Archive = () => {
                 )}
               </TabsContent>
               
-              <TabsContent value="nyheter">
+              <TabsContent value="nyheter" className="panel mt-4 py-2 md:px-7">
                 <NewsArchiveSection search={search} />
               </TabsContent>
             </Tabs>
