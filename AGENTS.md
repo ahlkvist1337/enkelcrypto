@@ -17,3 +17,4 @@
 - DonationSection and homepage layout share useDonationSettings and pure donation helpers, so visibility stays consistent without duplicate requests; admin saves invalidate that query. Coffee links allow only HTTPS Ko-fi/Buy Me a Coffee hosts.
 - Header accepts an optional marketStrip slot supplied by the homepage's existing query; keep it inside the masthead so presentation adds no market requests on other pages.
 - Keep masthead navigation always visible beside the wordmark where space permits and wrapped beneath it on smaller screens, never behind a menu button; stack homepage title and description in one reading column for a coherent layout.
+- Style navigation states as plain text with a thin text underline, never a filled background, rounded box or inset shadow, to preserve the editorial menu.
