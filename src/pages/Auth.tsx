@@ -131,9 +131,9 @@ export default function Auth() {
   return (
     <>
       <SEOHead
-        title="Logga in eller skapa konto"
-        description="Logga in på EnkelCrypto eller skapa ett konto för att komma åt sajten."
-        canonical="https://enkelcrypto.lovable.app/auth"
+        title="Logga in eller skapa konto hos EnkelCrypto"
+        description="Logga in på ditt EnkelCrypto-konto eller skapa ett nytt konto med e-post och lösenord."
+        canonical="https://enkelcrypto.se/auth"
       />
       <div className="min-h-screen bg-background flex items-center justify-center px-4">
         <Card className="w-full max-w-md p-8">

@@ -21,7 +21,7 @@ const WeeklyReports = () => {
   return (
     <>
       <SEOHead 
-        title="Veckorapporter"
+        title="Veckorapporter om kryptomarknaden"
         description="Djupare analyser och sammanfattningar av veckans kryptohändelser. Få en helhetsbild av marknadstrender och viktiga händelser på kryptomarknaden."
         canonical="https://enkelcrypto.se/veckorapporter"
       />

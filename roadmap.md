@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Replace vague page titles with route-specific Swedish titles.
+- [x] Give login and admin self-referencing canonical and sharing URLs on enkelcrypto.se.
+- [x] Verify route-specific search and social metadata in the browser, then record both SEO fixes.
+
 - [x] Keep navigation links visible on every screen without a hamburger menu; verified mobile and desktop.
 
 - [x] Remove navigation pills and decorative menu icons.

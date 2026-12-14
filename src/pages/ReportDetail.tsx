@@ -42,12 +42,15 @@ const ReportDetail = () => {
   const isWeekly = type === 'weekly';
   const backLink = isWeekly ? '/veckorapporter' : '/arkiv';
   const backText = isWeekly ? 'Tillbaka till veckorapporter' : 'Tillbaka till arkivet';
+  const reportDescription = report?.content
+    ? `${report.content.replace(/\*\*/g, '').slice(0, 155)}...`
+    : `Läs ${isWeekly ? 'veckorapporten' : 'dagens kryptorapport'} från ${formattedDate} på EnkelCrypto.`;
 
   return (
     <>
       <SEOHead 
-        title={report?.title || `Kryptorapport ${formattedDate}`}
-        description={report?.content?.slice(0, 155) + '...' || `Läs kryptorapport från ${formattedDate} på EnkelCrypto.`}
+        title={report?.title || `${isWeekly ? 'Veckorapport' : 'Kryptorapport'} ${formattedDate}`}
+        description={reportDescription}
         canonical={reportUrl}
         type="article"
         publishedTime={report?.created_at}

@@ -7,7 +7,7 @@ import { guides } from "@/data/guides";
 const Guides = () => (
   <>
     <SEOHead
-      title="Guider om krypto"
+      title="Kryptoguider om köp, skatt och vanliga ord"
       description="Enkla guider på svenska: köpa krypto i Sverige, krypto och skatt, och en ordlista för nybörjare."
       canonical="https://enkelcrypto.se/guider"
     />

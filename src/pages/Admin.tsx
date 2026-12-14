@@ -500,7 +500,7 @@ export default function Admin() {
         <SEOHead
           title="Admin – hantera EnkelCrypto"
           description="Administration för EnkelCrypto: statistik, nyhetsbrev, rapporter, nyheter, börsar och inställningar."
-          canonical="https://enkelcrypto.lovable.app/admin"
+          canonical="https://enkelcrypto.se/admin"
         />
         <Header />
         <div className="flex-grow flex items-center justify-center">
@@ -588,7 +588,7 @@ export default function Admin() {
       <SEOHead
         title="Admin – hantera EnkelCrypto"
         description="Administration för EnkelCrypto: statistik, nyhetsbrev, rapporter, nyheter, börsar och inställningar."
-        canonical="https://enkelcrypto.lovable.app/admin"
+        canonical="https://enkelcrypto.se/admin"
       />
       <Header />
       <main className="flex-grow py-12 px-4">

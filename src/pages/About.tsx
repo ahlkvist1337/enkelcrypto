@@ -8,7 +8,7 @@ const About = () => {
   return (
     <>
       <SEOHead 
-        title="Om EnkelCrypto"
+        title="Om EnkelCrypto – nyheter och rapporter på enkel svenska"
         description="Lär dig mer om EnkelCrypto - din dagliga källa för kryptonyheter och marknadsanalyser på svenska. Enkel, tydlig information utan teknisk jargong."
         canonical="https://enkelcrypto.se/om"
       />

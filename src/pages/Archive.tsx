@@ -36,7 +36,7 @@ const Archive = () => {
   };
 
   const getSeoTitle = () => {
-    return activeTab === "nyheter" ? "Nyhetsarkiv" : "Rapportarkiv";
+    return activeTab === "nyheter" ? "Arkiv med tidigare kryptonyheter" : "Arkiv med dagliga kryptorapporter";
   };
 
   const getSeoDescription = () => {
