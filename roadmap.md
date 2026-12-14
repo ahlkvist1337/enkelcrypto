@@ -12,3 +12,6 @@
 - [x] Add optional coffee and Solana donation settings with restricted public reads.
 - [x] Expand exchange recommendations when donations are absent.
 - [x] Test donation selection and desktop/mobile layout; signed-in admin validation/save checked with mocked writes, without changing real settings.
+
+- [x] Replace the coin symbol with the Bitcoin mark and present the refined logo.
+- [x] Remove the small star above the coin from the logo candidates.
