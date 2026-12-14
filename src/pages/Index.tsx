@@ -27,11 +27,11 @@ const Index = () => {
   return <><SEOHead /><div className="min-h-screen bg-background flex flex-col"><Header />
     <main className="flex-grow">
       <div className="tech-band -mt-px border-b border-border">
-        <div className="paper pb-10 pt-2">
+        <div className="paper pb-10 pt-5 md:pb-12">
           <MarketStrip data={marketData} isLoading={marketLoading && !marketError} />
-          <div className="grid gap-x-8 gap-y-4 pt-10 md:grid-cols-12 md:items-end">
-            <h1 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] md:col-span-7 md:text-[40px]">Kryptonyheter och marknadskurser på <span className="text-primary glow-text">enkel svenska</span></h1>
-            <p className="text-[15px] leading-6 text-muted-foreground md:col-span-5">Varje morgon går vi igenom vad som hänt med bitcoin, ethereum och resten av marknaden – och skriver ner det viktigaste. Är du ny? <Link to="/guider" className="text-link">Börja med guiderna</Link>.</p>
+          <div className="frontpage-intro">
+            <h1 className="frontpage-title">Kryptonyheter och marknadskurser <span className="block text-primary">på enkel svenska</span></h1>
+            <p className="frontpage-description">Varje morgon går vi igenom vad som hänt med bitcoin, ethereum och resten av marknaden – och skriver ner det viktigaste. <span className="mt-3 block">Är du ny? <Link to="/guider" className="text-link font-medium">Börja med guiderna</Link>.</span></p>
           </div>
         </div>
       </div>

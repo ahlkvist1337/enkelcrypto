@@ -133,10 +133,22 @@ All colors MUST be HSL.
   .panel::before { content: ""; position: absolute; top: -1px; left: -1px; width: 48px; height: 2px; background: hsl(var(--primary)); box-shadow: 0 0 12px hsl(var(--primary) / .5); }
   .panel::after { content: ""; position: absolute; top: -1px; left: -1px; width: 2px; height: 18px; background: hsl(var(--primary)); }
   .panel:hover { border-color: hsl(var(--primary) / .45); }
-  /* Dark "terminal" band: scopes dark tokens so all children re-theme automatically */
+  /* Shared light/dark editorial masthead surface. */
   .tech-band { background-color: hsl(var(--card));
-    background-image: radial-gradient(ellipse 55% 90% at 88% 0%, hsl(var(--primary) / .14), transparent 70%), linear-gradient(hsl(var(--foreground) / .05) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground) / .05) 1px, transparent 1px);
-    background-size: 100% 100%, 28px 28px, 28px 28px; }
+    background-image: radial-gradient(ellipse 50% 100% at 100% 0%, hsl(var(--primary) / .07), transparent 75%), linear-gradient(hsl(var(--foreground) / .022) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground) / .022) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px; }
+  .frontpage-intro { display: grid; gap: 24px 48px; padding-top: 32px; }
+  .frontpage-title { font-size: clamp(30px, 3.5vw, 44px); font-weight: 600; line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
+  .frontpage-description { color: hsl(var(--muted-foreground)); font-size: 15px; line-height: 1.8; max-width: 48ch; }
+  .market-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border-bottom: 1px solid hsl(var(--border)); padding: 0 0 16px; font-size: 13px; }
+  .market-line-coin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-height: 24px; }
+  .market-line-note { color: hsl(var(--muted-foreground)); font-size: 11px; line-height: 1.5; }
+  @media (min-width: 768px) {
+    .frontpage-intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; padding-top: 40px; }
+    .frontpage-description { border-left: 1px solid hsl(var(--border)); padding-left: 28px; }
+    .market-line-coin + .market-line-coin { border-left: 1px solid hsl(var(--border)); padding-left: 24px; }
+  }
+  @media (min-width: 1024px) { .market-line-note { margin-left: auto; } }
   .tech-band .text-link { color: hsl(var(--primary)); }
   .ticker-cell { border-left: 1px solid hsl(var(--border)); padding-left: 16px; }
   .glow-text { text-shadow: 0 0 24px hsl(var(--primary) / .35); }
