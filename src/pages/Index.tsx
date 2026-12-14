@@ -15,8 +15,12 @@ import { DonationSection } from "@/components/DonationSection";
 import { SEOHead } from "@/components/SEOHead";
 import { OfflineIndicator } from "@/components/OfflineIndicator";
 import { useTodaysReport, useMarketMovers, useCryptoMarketData } from "@/hooks/useCryptoData";
+import { useDonationSettings } from "@/hooks/useDonationSettings";
+import { hasDonationMethods } from "@/lib/donations";
 
 const Index = () => {
+  const { data: donationSettings = {} } = useDonationSettings();
+  const showDonations = hasDonationMethods(donationSettings);
   const { data: report, isLoading: reportLoading, isError: reportError } = useTodaysReport();
   const { data: movers, isLoading: moversLoading, isError: moversError } = useMarketMovers();
   const { data: marketData, isLoading: marketLoading, isError: marketError, error: marketErrorObj, refetch: refetchMarket } = useCryptoMarketData();
@@ -55,7 +59,7 @@ const Index = () => {
         </section>
 
         <div className="py-8"><NewsletterSignup /></div>
-        <div className="grid gap-6 py-8 md:grid-cols-2"><div className="panel"><AffiliateLinks /></div><div className="panel empty:hidden"><DonationSection /></div></div>
+        <div className={`grid gap-6 py-8 ${showDonations ? 'md:grid-cols-2' : 'grid-cols-1'}`}><div className="panel min-w-0"><AffiliateLinks /></div>{showDonations && <div className="panel min-w-0"><DonationSection /></div>}</div>
       </div>
     </main><Footer /><OfflineIndicator /></div></>;
 };

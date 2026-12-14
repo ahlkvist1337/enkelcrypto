@@ -1,0 +1,1 @@
+ALTER POLICY "Public read donation addresses" ON public.site_settings USING (key IN ('btc_donation_address', 'eth_donation_address', 'sol_donation_address', 'coffee_donation_url'));

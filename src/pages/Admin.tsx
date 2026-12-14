@@ -16,6 +16,7 @@ import { Switch } from "@/components/ui/switch";
 import { Badge } from "@/components/ui/badge";
 import { useQueryClient } from "@tanstack/react-query";
 import { SEOHead } from "@/components/SEOHead";
+import { coffeeDonationUrl, donationKeys } from "@/lib/donations";
 
 const affiliateLinkSchema = z.object({
   name: z.string()
@@ -61,6 +62,8 @@ export default function Admin() {
   const [runningHealthCheck, setRunningHealthCheck] = useState(false);
   const [btcAddress, setBtcAddress] = useState("");
   const [ethAddress, setEthAddress] = useState("");
+  const [solAddress, setSolAddress] = useState("");
+  const [coffeeUrl, setCoffeeUrl] = useState("");
   const [savingDonation, setSavingDonation] = useState(false);
   const { toast } = useToast();
   const queryClient = useQueryClient();
@@ -75,10 +78,12 @@ export default function Admin() {
     const { data } = await supabase
       .from("site_settings")
       .select("key, value")
-      .in("key", ["btc_donation_address", "eth_donation_address"]);
+      .in("key", [...donationKeys]);
     data?.forEach((row) => {
       if (row.key === "btc_donation_address") setBtcAddress(row.value);
       if (row.key === "eth_donation_address") setEthAddress(row.value);
+      if (row.key === "sol_donation_address") setSolAddress(row.value);
+      if (row.key === "coffee_donation_url") setCoffeeUrl(row.value);
     });
   };
 
@@ -90,16 +95,16 @@ export default function Admin() {
         toast({ title: "Fel", description: "Du måste vara inloggad", variant: "destructive" });
         return;
       }
-      const { error: e1 } = await supabase
-        .from("site_settings")
-        .update({ value: btcAddress })
-        .eq("key", "btc_donation_address");
-      const { error: e2 } = await supabase
-        .from("site_settings")
-        .update({ value: ethAddress })
-        .eq("key", "eth_donation_address");
-      if (e1 || e2) throw new Error("Kunde inte spara");
-      toast({ title: "Sparat!", description: "Donationsadresser uppdaterade" });
+      if (coffeeUrl.trim() && !coffeeDonationUrl(coffeeUrl)) {
+        throw new Error("Ange en https-länk till Ko-fi eller Buy Me a Coffee");
+      }
+      const values = [btcAddress.trim(), ethAddress.trim(), solAddress.trim(), coffeeDonationUrl(coffeeUrl) ?? ''];
+      const { data, error } = await supabase.from("site_settings")
+        .upsert(donationKeys.map((key, index) => ({ key, value: values[index] })), { onConflict: 'key' })
+        .select('key');
+      if (error || data?.length !== donationKeys.length) throw new Error("Kunde inte spara donationsalternativen");
+      await queryClient.invalidateQueries({ queryKey: ['donation-settings'] });
+      toast({ title: "Sparat!", description: "Donationsalternativen uppdaterade" });
     } catch (error) {
       toast({ title: "Fel", description: error instanceof Error ? error.message : "Kunde inte spara", variant: "destructive" });
     } finally {
@@ -549,9 +554,9 @@ export default function Admin() {
 
   const donationCard = (
         <Card className="p-6">
-          <h2 className="text-2xl font-bold text-foreground mb-4">Donationsadresser</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-4">Donationsalternativ</h2>
           <p className="text-sm text-muted-foreground mb-4">
-            Ange BTC- och ETH-adresser som visas på sidan för donationer. Lämna tomt för att dölja.
+            Ange en kaffelänk eller publika BTC-, ETH- och SOL-adresser. Endast ifyllda alternativ visas. Lämna tomt för att dölja. Ange aldrig privata nycklar eller återställningsfraser.
           </p>
           <div className="space-y-4">
             <div>
@@ -562,8 +567,17 @@ export default function Admin() {
               <Label htmlFor="eth-addr">Ethereum (ETH) adress</Label>
               <Input id="eth-addr" value={ethAddress} onChange={(e) => setEthAddress(e.target.value)} placeholder="0x..." />
             </div>
+            <div>
+              <Label htmlFor="sol-addr">Solana (SOL) adress</Label>
+              <Input id="sol-addr" value={solAddress} onChange={(e) => setSolAddress(e.target.value)} placeholder="Din publika Solana-adress" />
+            </div>
+            <div>
+              <Label htmlFor="coffee-url">Kaffelänk (Ko-fi / Buy Me a Coffee)</Label>
+              <Input id="coffee-url" type="url" value={coffeeUrl} onChange={(e) => setCoffeeUrl(e.target.value)} placeholder="https://ko-fi.com/ditt-konto" />
+              <p className="mt-2 text-xs text-muted-foreground">Skapa först ett konto hos tjänsten och klistra in din profils länk. Betalningen sker där.</p>
+            </div>
             <Button onClick={saveDonationAddresses} disabled={savingDonation}>
-              {savingDonation ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Sparar...</>) : "Spara adresser"}
+              {savingDonation ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Sparar...</>) : "Spara donationsalternativ"}
             </Button>
           </div>
         </Card>
