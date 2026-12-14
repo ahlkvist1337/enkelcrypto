@@ -1,6 +1,4 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useNews } from "@/hooks/useNews";
 
@@ -15,43 +13,31 @@ const timeAgo = (iso: string) => {
 
 export const LatestNewsStrip = () => {
   const { data, isLoading } = useNews();
-  const items = (data || []).slice(0, 3);
+  const items = (data || []).slice(0, 4);
 
   if (!isLoading && items.length === 0) return null;
 
   return (
-    <section aria-label="Senaste nytt" className="border-t-2 border-foreground bg-transparent px-0 py-6">
-      <div className="flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground">
-          Senaste nytt
-        </h2>
-        <Link to="/arkiv?tab=nyheter" className="text-sm text-muted-foreground hover:text-primary">
-          Alla nyheter
-        </Link>
-      </div>
-      <div className="mt-3 divide-y divide-border">
+    <section aria-label="Senaste nytt">
+      <div className="section-head"><h2>Senaste nytt</h2><Link to="/arkiv?tab=nyheter">Alla</Link></div>
+      <ol className="divide-y divide-border">
         {isLoading
           ? [1, 2, 3].map((i) => (
-              <Card key={i} className="p-4 space-y-2">
+              <li key={i} className="space-y-2 py-3">
                 <Skeleton className="h-3 w-24" />
                 <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-2/3" />
-              </Card>
+              </li>
             ))
-          : items.map((item) => (
-              <Link key={item.id} to={`/nyhet/${item.slug}`} className="group block py-4">
-                <Card className="border-0 bg-transparent p-0 shadow-none flex flex-col gap-2">
-                  <span className="text-xs text-muted-foreground">{timeAgo(item.date)}</span>
-                  <h3 className="text-base font-semibold leading-snug line-clamp-3 text-foreground group-hover:text-primary transition-colors">
-                    {item.title}
-                  </h3>
-                  <span className="mt-1 text-xs font-medium text-primary inline-flex items-center gap-1">
-                    Läs <ArrowRight className="h-3 w-3" />
-                  </span>
-                </Card>
-              </Link>
+          : items.map((item, index) => (
+              <li key={item.id} className="flex gap-3 py-3 first:pt-0">
+                <span className="num w-4 shrink-0 pt-0.5 text-sm text-muted-foreground">{index + 1}</span>
+                <Link to={`/nyhet/${item.slug}`} className="group min-w-0">
+                  <h3 className="text-[15px] font-medium leading-snug text-foreground group-hover:underline">{item.title}</h3>
+                  <span className="mt-1 block text-xs text-muted-foreground">{timeAgo(item.date)}</span>
+                </Link>
+              </li>
             ))}
-      </div>
+      </ol>
     </section>
   );
 };

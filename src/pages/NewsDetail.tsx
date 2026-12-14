@@ -91,7 +91,7 @@ const NewsDetail = () => {
       <div className="min-h-screen bg-background flex flex-col">
         <Header />
         <main className="flex-grow">
-          <div className="container mx-auto px-4 py-8">
+          <div className="container mx-auto py-8">
             <div className="max-w-3xl mx-auto">
               <Link to="/arkiv?tab=nyheter">
                 <Button variant="ghost" className="mb-6 -ml-2">
@@ -110,7 +110,7 @@ const NewsDetail = () => {
               )}
 
               {isLoading ? (
-                <Card className="p-8">
+                <Card className="border-0 bg-transparent p-0 shadow-none">
                   <div className="space-y-4">
                     <Skeleton className="h-48 w-full rounded-lg" />
                     <div className="flex items-center space-x-2">
@@ -128,7 +128,7 @@ const NewsDetail = () => {
                   </div>
                 </Card>
               ) : news ? (
-                <Card className="p-8">
+                <Card className="border-0 bg-transparent p-0 shadow-none">
                   <article className="space-y-6">
                     {news.image_url && (
                       <img 
@@ -143,7 +143,7 @@ const NewsDetail = () => {
                     
                     <div className="flex items-center justify-between flex-wrap gap-4">
                       <div className="flex items-center space-x-2">
-                        <Badge variant="outline" className="bg-secondary/50 text-secondary-foreground border-secondary/20">
+                        <Badge variant="outline" className="rounded-none border-0 bg-transparent p-0 text-[13px] font-semibold text-primary">
                           Nyhet
                         </Badge>
                         <span className="text-sm text-muted-foreground">

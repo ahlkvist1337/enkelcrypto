@@ -1,6 +1,4 @@
-import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePriceHistory } from "@/hooks/usePriceHistory";
 import { useState } from "react";
@@ -33,28 +31,29 @@ export const PriceChart = () => {
   };
 
   return (
-    <Card className="p-6">
+    <div>
       <div className="space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-4">
-          <h2 className="text-2xl font-bold text-foreground">Prishistorik</h2>
-          <div className="flex gap-2">
+          <h3 className="text-[15px] font-semibold text-foreground">Kursutveckling i dollar</h3>
+          <div className="flex gap-4">
             {TIME_PERIODS.map((period) => (
-              <Button
+              <button
                 key={period.value}
-                variant={selectedPeriod === period.value ? "default" : "outline"}
-                size="sm"
+                type="button"
+                aria-pressed={selectedPeriod === period.value}
+                className={`num min-h-8 px-1 text-sm ${selectedPeriod === period.value ? "text-foreground underline underline-offset-4" : "text-muted-foreground hover:text-foreground"}`}
                 onClick={() => setSelectedPeriod(period.value)}
               >
                 {period.label}
-              </Button>
+              </button>
             ))}
           </div>
         </div>
 
         <Tabs value={selectedCoin} onValueChange={(value) => setSelectedCoin(value as "bitcoin" | "ethereum")}>
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="bitcoin">Bitcoin (BTC)</TabsTrigger>
-            <TabsTrigger value="ethereum">Ethereum (ETH)</TabsTrigger>
+          <TabsList className="h-auto justify-start gap-5 rounded-none border-b border-border bg-transparent p-0">
+            <TabsTrigger value="bitcoin" className="rounded-none bg-transparent px-0 pb-2 shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-2px_0_hsl(var(--foreground))]">Bitcoin (BTC)</TabsTrigger>
+            <TabsTrigger value="ethereum" className="rounded-none bg-transparent px-0 pb-2 shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-2px_0_hsl(var(--foreground))]">Ethereum (ETH)</TabsTrigger>
           </TabsList>
 
           <TabsContent value="bitcoin" className="mt-6">
@@ -65,19 +64,20 @@ export const PriceChart = () => {
                 <AreaChart data={priceData}>
                   <defs>
                     <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.12}/>
                       <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                   <XAxis 
                     dataKey="date" 
                     tickFormatter={formatDate}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false}
                   />
                   <YAxis 
+                    width={84}
                     tickFormatter={formatPrice}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false}
                   />
                   <Tooltip 
                     formatter={(value: number) => formatPrice(value)}
@@ -85,7 +85,7 @@ export const PriceChart = () => {
                     contentStyle={{
                       backgroundColor: "hsl(var(--background))",
                       border: "1px solid hsl(var(--border))",
-                      borderRadius: "8px",
+                      borderRadius: "4px",
                     }}
                   />
                   <Area 
@@ -94,7 +94,7 @@ export const PriceChart = () => {
                     stroke="hsl(var(--primary))" 
                     fillOpacity={1}
                     fill="url(#colorPrice)"
-                    strokeWidth={2}
+                    strokeWidth={1.5}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -109,19 +109,20 @@ export const PriceChart = () => {
                 <AreaChart data={priceData}>
                   <defs>
                     <linearGradient id="colorPriceEth" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.3}/>
+                      <stop offset="5%" stopColor="hsl(var(--chart-2))" stopOpacity={0.12}/>
                       <stop offset="95%" stopColor="hsl(var(--chart-2))" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <CartesianGrid vertical={false} stroke="hsl(var(--border))" />
                   <XAxis 
                     dataKey="date" 
                     tickFormatter={formatDate}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false}
                   />
                   <YAxis 
+                    width={84}
                     tickFormatter={formatPrice}
-                    stroke="hsl(var(--muted-foreground))"
+                    stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false}
                   />
                   <Tooltip 
                     formatter={(value: number) => formatPrice(value)}
@@ -129,7 +130,7 @@ export const PriceChart = () => {
                     contentStyle={{
                       backgroundColor: "hsl(var(--background))",
                       border: "1px solid hsl(var(--border))",
-                      borderRadius: "8px",
+                      borderRadius: "4px",
                     }}
                   />
                   <Area 
@@ -138,7 +139,7 @@ export const PriceChart = () => {
                     stroke="hsl(var(--chart-2))" 
                     fillOpacity={1}
                     fill="url(#colorPriceEth)"
-                    strokeWidth={2}
+                    strokeWidth={1.5}
                   />
                 </AreaChart>
               </ResponsiveContainer>
@@ -146,6 +147,6 @@ export const PriceChart = () => {
           </TabsContent>
         </Tabs>
       </div>
-    </Card>
+    </div>
   );
 };

@@ -1,6 +1,4 @@
-import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { TrendingUp, TrendingDown } from "lucide-react";
 
 interface MarketOverviewProps {
   marketData?: {
@@ -13,31 +11,21 @@ interface MarketOverviewProps {
   onRetry?: () => void;
 }
 
-export const MarketOverview = ({
-  marketData,
-  isLoading,
-  errorMessage,
-  onRetry,
-}: MarketOverviewProps) => {
+const Change = ({ value }: { value: number }) => (
+  <span className={`num ${value > 0 ? "text-success" : value < 0 ? "text-destructive" : "text-muted-foreground"}`}>
+    {value > 0 ? "+" : ""}{value.toLocaleString("sv-SE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} %
+  </span>
+);
+
+export const MarketOverview = ({ marketData, isLoading, errorMessage, onRetry }: MarketOverviewProps) => {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border mb-5">
+      <div className="space-y-4" aria-busy="true">
         {[1, 2, 3].map((i) => (
-          <Card key={i} className="p-4">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <div>
-                  <Skeleton className="h-4 w-20 mb-1" />
-                  <Skeleton className="h-3 w-12" />
-                </div>
-                <Skeleton className="h-5 w-5 rounded-full" />
-              </div>
-              <div className="space-y-1">
-                <Skeleton className="h-8 w-32" />
-                <Skeleton className="h-4 w-20" />
-              </div>
-            </div>
-          </Card>
+          <div key={i} className="flex items-center justify-between border-b border-border pb-4">
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-6 w-28" />
+          </div>
         ))}
       </div>
     );
@@ -45,89 +33,48 @@ export const MarketOverview = ({
 
   if (!marketData?.bitcoin || !marketData?.ethereum) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border mb-5">
-        <Card className="p-4 md:col-span-3">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1">
-              <p className="text-sm font-medium text-foreground">Kunde inte ladda marknadsdata</p>
-              <p className="text-xs text-muted-foreground break-words">{errorMessage || 'Kurserna är inte tillgängliga just nu.'}</p>
-            </div>
-            {onRetry && (
-              <button
-                type="button"
-                onClick={onRetry}
-                className="inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-medium border border-border bg-background hover:bg-accent hover:text-accent-foreground transition-colors"
-              >
-                Försök igen
-              </button>
-            )}
-          </div>
-        </Card>
+      <div className="space-y-3 border-b border-border pb-4">
+        <p className="text-sm font-medium text-foreground">Kunde inte ladda marknadsdata</p>
+        <p className="text-sm text-muted-foreground break-words">{errorMessage || "Kurserna är inte tillgängliga just nu."}</p>
+        {onRetry && (
+          <button type="button" onClick={onRetry} className="text-sm text-link">
+            Försök igen
+          </button>
+        )}
       </div>
     );
   }
 
-  if (!marketData) return null;
-
-  const data = [
-    {
-      name: "Bitcoin",
-      symbol: "BTC",
-      price: `${marketData.bitcoin.price.toLocaleString('sv-SE', { maximumFractionDigits: 0 })} kr`,
-      change24h: marketData.bitcoin.change24h,
-    },
-    {
-      name: "Ethereum",
-      symbol: "ETH",
-      price: `${marketData.ethereum.price.toLocaleString('sv-SE', { maximumFractionDigits: 0 })} kr`,
-      change24h: marketData.ethereum.change24h,
-    },
-    {
-      name: "Totalt marknadsvärde",
-      symbol: "",
-      price: `${(marketData.marketCap / 1_000_000_000_000).toFixed(2)}T kr`,
-      change24h: 0,
-    },
+  const rows = [
+    { name: "Bitcoin", symbol: "BTC", price: `${marketData.bitcoin.price.toLocaleString("sv-SE", { maximumFractionDigits: 0 })} kr`, change: marketData.bitcoin.change24h },
+    { name: "Ethereum", symbol: "ETH", price: `${marketData.ethereum.price.toLocaleString("sv-SE", { maximumFractionDigits: 0 })} kr`, change: marketData.ethereum.change24h },
   ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 overflow-hidden rounded-2xl border border-border bg-card divide-y sm:divide-y-0 sm:divide-x divide-border mb-5">
-      {data.map((item) => (
-        <Card key={item.symbol || item.name} className="rounded-none border-0 bg-transparent p-5 shadow-none">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground">{item.name}</p>
-                {item.symbol && (
-                  <p className="text-xs text-muted-foreground">{item.symbol}</p>
-                )}
-              </div>
-              {item.change24h !== 0 && (
-                <>
-                  {item.change24h > 0 ? (
-                    <TrendingUp className="h-5 w-5 text-success" />
-                  ) : (
-                    <TrendingDown className="h-5 w-5 text-destructive" />
-                  )}
-                </>
-              )}
-            </div>
-            <div className="space-y-1">
-              <p className="text-2xl font-semibold tracking-tight text-foreground">{item.price}</p>
-              {item.change24h !== 0 && (
-                <p
-                  className={`text-sm font-medium ${
-                    item.change24h > 0 ? "text-success" : "text-destructive"
-                  }`}
-                >
-                  {item.change24h > 0 ? "+" : ""}
-                  {item.change24h.toFixed(2)}% (24h)
-                </p>
-              )}
-            </div>
-          </div>
-        </Card>
-      ))}
+    <div>
+      <table className="w-full text-left">
+        <caption className="sr-only">Kurser i kronor och förändring senaste dygnet</caption>
+        <thead>
+          <tr className="border-b border-border text-xs text-muted-foreground">
+            <th scope="col" className="pb-2 font-normal">Valuta</th>
+            <th scope="col" className="pb-2 text-right font-normal">Kurs</th>
+            <th scope="col" className="pb-2 text-right font-normal">24 h</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.symbol} className="border-b border-border">
+              <th scope="row" className="py-3.5 font-medium">{row.name} <span className="ml-1 text-xs font-normal text-muted-foreground">{row.symbol}</span></th>
+              <td className="num py-3.5 text-right text-[15px]">{row.price}</td>
+              <td className="py-3.5 text-right text-sm"><Change value={row.change} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="flex items-baseline justify-between border-b border-border py-3.5">
+        <span className="text-sm text-muted-foreground">Hela marknadens värde</span>
+        <span className="num text-[15px]">{(marketData.marketCap / 1_000_000_000_000).toLocaleString("sv-SE", { maximumFractionDigits: 2 })} biljoner kr</span>
+      </div>
     </div>
   );
 };

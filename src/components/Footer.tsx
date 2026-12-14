@@ -10,8 +10,8 @@ export const Footer = () => {
   const latestReports = reportsData?.reports?.slice(0, 3) || [];
 
   return (
-    <footer className="mt-16 border-t border-border bg-muted/30">
-      <div className="container mx-auto px-4 py-8">
+    <footer className="mt-12 border-t-2 border-foreground">
+      <div className="paper py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div className="space-y-4">
@@ -22,26 +22,26 @@ export const Footer = () => {
             <span className="font-semibold text-foreground">EnkelCrypto</span>
           </div>
             <p className="text-sm text-muted-foreground">
-              Daglig kryptosammanfattning på enkel svenska.
+              Vi sammanfattar kryptomarknaden varje morgon, på svenska och utan säljsnack.
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              <Link to="/" className="text-muted-foreground hover:text-primary transition-colors">Hem</Link>
-              <Link to="/arkiv" className="text-muted-foreground hover:text-primary transition-colors">Arkiv</Link>
-              <Link to="/veckorapporter" className="text-muted-foreground hover:text-primary transition-colors">Veckorapporter</Link>
-              <Link to="/guider" className="text-muted-foreground hover:text-primary transition-colors">Guider</Link>
-              <Link to="/om" className="text-muted-foreground hover:text-primary transition-colors">Om</Link>
+              <Link to="/" className="text-muted-foreground hover:text-foreground hover:underline">Hem</Link>
+              <Link to="/arkiv" className="text-muted-foreground hover:text-foreground hover:underline">Arkiv</Link>
+              <Link to="/veckorapporter" className="text-muted-foreground hover:text-foreground hover:underline">Veckorapporter</Link>
+              <Link to="/guider" className="text-muted-foreground hover:text-foreground hover:underline">Guider</Link>
+              <Link to="/om" className="text-muted-foreground hover:text-foreground hover:underline">Om</Link>
             </div>
           </div>
 
           {/* Latest News */}
           <div className="space-y-3">
-            <h3 className="font-semibold text-foreground">Senaste nyheter</h3>
+            <h3 className="text-sm font-semibold text-foreground">Senaste nyheter</h3>
             <ul className="space-y-2">
               {latestNews.map((item) => (
                 <li key={item.id}>
                   <Link 
                     to={`/nyhet/${item.slug}`}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors line-clamp-1"
+                    className="text-sm text-muted-foreground hover:text-foreground hover:underline line-clamp-1"
                   >
                     {item.title}
                   </Link>
@@ -55,13 +55,13 @@ export const Footer = () => {
 
           {/* Latest Reports */}
           <div className="space-y-3">
-            <h3 className="font-semibold text-foreground">Senaste rapporter</h3>
+            <h3 className="text-sm font-semibold text-foreground">Senaste rapporter</h3>
             <ul className="space-y-2">
               {latestReports.map((report) => (
                 <li key={report.id}>
                   <Link 
                     to={`/rapport/${report.type}/${report.date}`}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors line-clamp-1"
+                    className="text-sm text-muted-foreground hover:text-foreground hover:underline line-clamp-1"
                   >
                     {report.title}
                   </Link>
@@ -90,7 +90,7 @@ export const Footer = () => {
 
           <div className="text-xs text-muted-foreground flex justify-between gap-4">
             <p>© {new Date().getFullYear()} EnkelCrypto. Alla rättigheter förbehållna.</p>
-            <Link to="/auth" className="hover:text-primary transition-colors">Logga in</Link>
+            <Link to="/auth" className="hover:text-foreground hover:underline">Logga in</Link>
           </div>
         </div>
       </div>

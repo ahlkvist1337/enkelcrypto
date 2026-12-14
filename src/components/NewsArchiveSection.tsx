@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { Loader2, AlertCircle, ArrowRight } from "lucide-react";
+import { Loader2, AlertCircle } from "lucide-react";
 import { useNewsArchive, NewsItem } from "@/hooks/useNews";
 import { useEffect, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -40,7 +40,7 @@ export const NewsArchiveSection = ({ search = "" }: { search?: string }) => {
       {isLoading ? (
         <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <Card key={i} className="p-6">
+            <Card key={i} className="rounded-none border-0 border-b border-border bg-transparent px-0 py-6 shadow-none">
               <div className="flex gap-4">
                 <Skeleton className="h-24 w-24 rounded-lg flex-shrink-0" />
                 <div className="space-y-3 flex-1">
@@ -69,7 +69,7 @@ export const NewsArchiveSection = ({ search = "" }: { search?: string }) => {
               )}
               {news.map((item) => (
                 <Link key={item.id} to={`/nyhet/${item.slug}`}>
-                  <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer group">
+                  <Card className="rounded-none border-0 border-b border-border bg-transparent px-0 py-6 shadow-none group">
                   <div className="flex gap-4">
                     {item.image_url && (
                       <img
@@ -83,7 +83,7 @@ export const NewsArchiveSection = ({ search = "" }: { search?: string }) => {
                     )}
                     <div className="space-y-2 flex-1 min-w-0">
                       <div className="flex items-center space-x-2">
-                        <Badge variant="outline" className="bg-secondary/50 text-secondary-foreground border-secondary/20">
+                        <Badge variant="outline" className="rounded-none border-0 bg-transparent p-0 text-[13px] font-semibold text-primary">
                           Nyhet
                         </Badge>
                         <span className="text-sm text-muted-foreground">
@@ -97,7 +97,7 @@ export const NewsArchiveSection = ({ search = "" }: { search?: string }) => {
                         {item.summary}
                       </p>
                       <span className="text-sm text-primary font-medium inline-flex items-center gap-1">
-                        Läs mer <ArrowRight className="w-3 h-3" />
+                        Läs mer
                       </span>
                     </div>
                   </div>

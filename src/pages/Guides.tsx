@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
-import { Card } from "@/components/ui/card";
-import { ArrowRight, BookOpen, Coins, Scale } from "lucide-react";
 import { guides } from "@/data/guides";
 
 const Guides = () => (
@@ -15,28 +13,25 @@ const Guides = () => (
     />
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
-      <main className="flex-grow container mx-auto px-4 py-12 md:py-16">
-        <div className="max-w-6xl mx-auto space-y-8">
-          <div className="space-y-4 border-b border-primary/30 pb-8">
-            <h1 className="text-4xl md:text-5xl text-foreground">Guider</h1>
-            <p className="text-muted-foreground">Allt du behöver veta för att komma igång med krypto – på enkel svenska.</p>
+      <main className="flex-grow container mx-auto py-12 md:py-16">
+        <div className="mx-auto max-w-4xl">
+          <div className="border-b border-border pb-8">
+            <h1 className="text-[34px] font-semibold tracking-[-0.025em] text-foreground md:text-[44px]">Guider</h1>
+            <p className="mt-3 max-w-2xl text-[17px] leading-7 text-muted-foreground">Tre texter vi tycker att alla bör läsa innan de köper sin första kryptovaluta. Skrivna på enkel svenska och uppdaterade efter svenska regler.</p>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {guides.map((g) => (
-              <Link key={g.slug} to={`/guide/${g.slug}`}>
-                <Card className="p-6 md:p-8 h-full border-t-4 border-t-primary/60 hover:border-primary/40 transition-colors group">
-                  <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    {g.slug.includes("skatt") ? <Scale className="h-5 w-5" /> : g.slug.includes("ordlista") ? <BookOpen className="h-5 w-5" /> : <Coins className="h-5 w-5" />}
-                  </div>
-                  <h2 className="text-lg md:text-xl font-semibold text-foreground group-hover:text-primary transition-colors">{g.title}</h2>
-                  <p className="text-muted-foreground mt-2">{g.description}</p>
-                  <span className="text-sm text-primary font-medium inline-flex items-center gap-1 mt-3">
-                    Läs guiden <ArrowRight className="w-3 h-3" />
+          <ol className="divide-y divide-border border-b border-border">
+            {guides.map((g, index) => (
+              <li key={g.slug}>
+                <Link to={`/guide/${g.slug}`} className="group grid gap-2 py-8 md:grid-cols-[64px_1fr]">
+                  <span className="num text-sm text-muted-foreground">0{index + 1}</span>
+                  <span>
+                    <h2 className="text-xl font-semibold leading-snug tracking-[-0.015em] text-foreground group-hover:underline md:text-2xl">{g.title}</h2>
+                    <p className="mt-2 max-w-2xl text-[15px] leading-6 text-muted-foreground">{g.description}</p>
                   </span>
-                </Card>
-              </Link>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </main>
       <Footer />

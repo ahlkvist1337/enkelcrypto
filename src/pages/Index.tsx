@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, BookOpen, Activity } from "lucide-react";
 import { MarketStrip } from "@/components/MarketStrip";
 import { CryptoCalculator } from "@/components/CryptoCalculator";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
@@ -22,28 +21,39 @@ const Index = () => {
   const { data: movers, isLoading: moversLoading, isError: moversError } = useMarketMovers();
   const { data: marketData, isLoading: marketLoading, isError: marketError, error: marketErrorObj, refetch: refetchMarket } = useCryptoMarketData();
   return <><SEOHead /><div className="min-h-screen bg-background flex flex-col"><Header />
-    <main className="flex-grow portal-home">
-      <div className="portal-page">
-        <div className="portal-masthead">
-          <div><p className="portal-eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-primary" />Din dagliga kryptokoll</p><h1 className="mt-4 max-w-2xl text-3xl md:text-[42px]">Kryptonyheter och marknadskurser <span className="text-primary">på enkel svenska</span></h1><p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">Daglig sammanfattning av bitcoin, ethereum och kryptomarknaden – utan krånglig jargong.</p></div>
-          <Link to="/guider" className="portal-start-link"><BookOpen className="h-5 w-5" /><span>Förstå krypto<span className="block text-xs font-normal text-muted-foreground">Guider för en enklare start</span></span><ArrowUpRight className="ml-auto h-5 w-5" /></Link>
-        </div>
+    <main className="flex-grow">
+      <div className="paper">
         <MarketStrip data={marketData} isLoading={marketLoading && !marketError} />
-        <div className="portal-section-title"><span className="portal-eyebrow">01 / Dagens läsning</span><Link to="/veckorapporter" className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-primary">Veckans perspektiv <ArrowUpRight className="h-4 w-4" /></Link></div>
-        <div className="grid gap-5 md:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] items-start">
-          <DailyReport report={report} isLoading={reportLoading && !reportError} />
-          <LatestNewsStrip />
+
+        <div className="grid gap-x-8 gap-y-4 border-b border-border py-8 md:grid-cols-12 md:items-end">
+          <h1 className="text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] md:col-span-7 md:text-[34px]">Kryptonyheter och marknadskurser på enkel svenska</h1>
+          <p className="text-[15px] leading-6 text-muted-foreground md:col-span-5">Varje morgon går vi igenom vad som hänt med bitcoin, ethereum och resten av marknaden – och skriver ner det viktigaste. Är du ny? <Link to="/guider" className="text-link">Börja med guiderna</Link>.</p>
         </div>
-        <div className="portal-section-title"><span className="portal-eyebrow">02 / Marknaden i fokus</span><Activity className="h-4 w-4 text-muted-foreground" /></div>
-        <MarketOverview marketData={marketData} isLoading={marketLoading && !marketError} errorMessage={marketError ? (marketErrorObj instanceof Error ? marketErrorObj.message : 'Okänt fel') : undefined} onRetry={marketError ? () => refetchMarket() : undefined} />
-        <div className="grid gap-5 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] items-start">
-          <PriceChart /><aside aria-label="Marknadsdata och verktyg" className="min-w-0 space-y-5"><CryptoCalculator data={marketData} isLoading={marketLoading && !marketError} /><Link to="/guide/krypto-ordlista" className="flex items-center justify-between rounded-xl border border-border p-4 text-sm hover:border-primary/40"><span>Svåra ord? Vi förklarar.</span><ArrowUpRight className="h-4 w-4 text-primary" /></Link></aside>
+
+        <div className="grid gap-10 py-8 lg:grid-cols-12">
+          <div className="lead-col min-w-0 lg:col-span-8"><DailyReport report={report} isLoading={reportLoading && !reportError} /></div>
+          <aside aria-label="Senaste nytt och kalkylator" className="min-w-0 space-y-10 lg:col-span-4">
+            <LatestNewsStrip />
+            <CryptoCalculator data={marketData} isLoading={marketLoading && !marketError} />
+          </aside>
         </div>
-        <WinnersLosers movers={movers} isLoading={moversLoading && !moversError} />
-        <div className="portal-section-title"><span className="portal-eyebrow">03 / Nyheter & fördjupning</span></div>
-        <NewsSection />
-        <div className="portal-newsletter"><NewsletterSignup /></div>
-        <div className="grid gap-5 md:grid-cols-2"><AffiliateLinks /><DonationSection /></div>
+
+        <section aria-labelledby="marknaden" className="py-8">
+          <div className="section-head"><h2 id="marknaden">Marknaden</h2><Link to="/guide/krypto-ordlista">Svåra ord? Se ordlistan</Link></div>
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-4"><MarketOverview marketData={marketData} isLoading={marketLoading && !marketError} errorMessage={marketError ? (marketErrorObj instanceof Error ? marketErrorObj.message : 'Okänt fel') : undefined} onRetry={marketError ? () => refetchMarket() : undefined} /></div>
+            <div className="min-w-0 lg:col-span-8"><PriceChart /></div>
+          </div>
+          <div className="mt-10"><WinnersLosers movers={movers} isLoading={moversLoading && !moversError} /></div>
+        </section>
+
+        <section aria-labelledby="nyheter" className="py-8">
+          <div className="section-head"><h2 id="nyheter">Nyheter</h2><Link to="/arkiv?tab=nyheter">Alla nyheter i arkivet</Link></div>
+          <NewsSection />
+        </section>
+
+        <div className="py-8"><NewsletterSignup /></div>
+        <div className="grid gap-10 py-8 md:grid-cols-2"><AffiliateLinks /><DonationSection /></div>
       </div>
     </main><Footer /><OfflineIndicator /></div></>;
 };

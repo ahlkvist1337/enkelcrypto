@@ -28,7 +28,7 @@ const WeeklyReports = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       <main className="flex-grow">
-        <div className="container mx-auto px-4 py-8">
+        <div className="container mx-auto py-8">
           <div className="max-w-4xl mx-auto space-y-6">
             <div className="space-y-2">
               <h1 className="text-3xl md:text-4xl font-bold text-foreground">
@@ -55,7 +55,7 @@ const WeeklyReports = () => {
             {isLoading ? (
               <div className="space-y-4">
                 {[1, 2].map((i) => (
-                  <Card key={i} className="p-6">
+                  <Card key={i} className="rounded-none border-0 border-b border-border bg-transparent px-0 py-6 shadow-none">
                     <div className="space-y-3">
                       <div className="flex items-center space-x-2">
                         <Skeleton className="h-6 w-32" />
@@ -75,11 +75,11 @@ const WeeklyReports = () => {
               <div className="space-y-4">
                 {reports && reports.length > 0 ? (
                   reports.map((report) => (
-                    <Card key={report.id} className="p-6 hover:shadow-lg transition-shadow">
+                    <Card key={report.id} className="rounded-none border-0 border-b border-border bg-transparent px-0 py-6 shadow-none group">
                       <div className="space-y-4">
                         <div className="flex items-center justify-between flex-wrap gap-4">
                           <div className="flex flex-wrap items-center gap-2">
-                            <Badge variant="outline" className="bg-accent/10 text-accent border-accent/20">
+                            <Badge variant="outline" className="rounded-none border-0 bg-transparent p-0 text-[13px] font-semibold text-primary">
                               Veckorapport
                             </Badge>
                             <span className="text-sm text-muted-foreground">

@@ -56,7 +56,7 @@ const ReportDetail = () => {
       <div className="min-h-screen bg-background flex flex-col">
         <Header />
         <main className="flex-grow">
-          <div className="container mx-auto px-4 py-8">
+          <div className="container mx-auto py-8">
             <div className="max-w-4xl mx-auto space-y-6">
               <Button variant="ghost" asChild className="mb-4">
                 <Link to={backLink}>
@@ -75,7 +75,7 @@ const ReportDetail = () => {
               )}
 
               {isLoading ? (
-                <Card className="p-6 md:p-8">
+                <Card className="border-0 bg-transparent p-0 shadow-none">
                   <div className="space-y-4">
                     <div className="flex items-center space-x-2">
                       <Skeleton className="h-6 w-24" />
@@ -91,7 +91,7 @@ const ReportDetail = () => {
                   </div>
                 </Card>
               ) : !report ? (
-                <Card className="p-6 md:p-8">
+                <Card className="border-0 bg-transparent p-0 shadow-none">
                   <div className="text-center space-y-4">
                     <h1 className="text-2xl font-bold text-foreground">
                       Rapport hittades inte
@@ -107,7 +107,7 @@ const ReportDetail = () => {
                   </div>
                 </Card>
               ) : (
-                <Card className="p-6 md:p-8">
+                <Card className="border-0 bg-transparent p-0 shadow-none">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between flex-wrap gap-4">
                       <div className="flex flex-wrap items-center gap-2">

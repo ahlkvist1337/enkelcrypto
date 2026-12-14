@@ -1,18 +1,17 @@
-import { Clock3 } from 'lucide-react';
 import DOMPurify from 'dompurify';
 import { quickRead, readingMinutes } from '@/lib/reading';
 
 export function ReadingTime({ content }: { content: string }) {
-  return <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground"><Clock3 className="h-3.5 w-3.5" aria-hidden="true" />{readingMinutes(content)} min läsning</span>;
+  return <span className="text-[13px] text-muted-foreground">{readingMinutes(content)} min läsning</span>;
 }
 
 export function ReportQuickRead({ content }: { content: string }) {
   const points = quickRead(content);
   if (!points.length) return null;
-  return <aside aria-label="Snabbkoll" className="border-y border-border py-5">
-    <div className="mb-2 flex items-center gap-2 font-semibold text-foreground">Snabbkoll</div>
-    <ul className="space-y-2.5 pl-5 list-disc marker:text-muted-foreground">{points.map(point => <li key={point} className="text-sm leading-6 text-foreground">{point}</li>)}</ul>
-    <p className="mt-3 text-xs text-muted-foreground">Utvalda meningar ur rapporten. Läs hela sammanhanget nedan.</p>
+  return <aside aria-label="Snabbkoll" className="border-l-2 border-foreground pl-4">
+    <p className="mb-2 text-[13px] font-semibold text-foreground">Snabbkoll</p>
+    <ul className="space-y-1.5">{points.map(point => <li key={point} className="text-[15px] leading-6 text-foreground">{point}</li>)}</ul>
+    <p className="mt-2 text-xs text-muted-foreground">Meningar ur rapporten nedan.</p>
   </aside>;
 }
 
@@ -22,14 +21,14 @@ function inline(text: string) {
 
 export function ReportBody({ content }: { content: string }) {
   const blocks = content.split(/\n\s*\n/).filter(block => block.trim());
-  return <div className="mx-auto max-w-[70ch] space-y-5 text-sm leading-7 text-foreground">
+  return <div className="max-w-[68ch] space-y-4 text-base leading-[1.7] text-foreground">
     {blocks.map((block, index) => {
       const lines = block.trim().split('\n');
       if (lines.every(line => /^\s*[-•*]\s+/.test(line))) {
         return <ul key={index} className="list-disc space-y-2 pl-6 marker:text-muted-foreground">{lines.map((line, i) => <li key={i} dangerouslySetInnerHTML={{ __html: inline(line.replace(/^\s*[-•*]\s+/, '')) }} />)}</ul>;
       }
       const heading = block.trim().match(/^(?:#{1,6}\s+(.+)|\*\*([^\n]+)\*\*)$/);
-      if (heading) return <h3 key={index} className="pt-2 text-xl font-semibold leading-snug text-foreground">{heading[1] || heading[2]}</h3>;
+      if (heading) return <h3 key={index} className="pt-3 text-lg font-semibold leading-snug text-foreground">{heading[1] || heading[2]}</h3>;
       return <p key={index} className="whitespace-pre-line" dangerouslySetInnerHTML={{ __html: inline(block) }} />;
     })}
   </div>;

@@ -7,7 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { SEOHead } from "@/components/SEOHead";
 import { NewsArchiveSection } from "@/components/NewsArchiveSection";
-import { Loader2, AlertCircle, ArrowRight } from "lucide-react";
+import { Loader2, AlertCircle } from "lucide-react";
 import { useReports } from "@/hooks/useCryptoData";
 import { useCallback, useEffect, useState } from "react";
 import { ArchiveSearch } from "@/components/ArchiveSearch";
@@ -59,7 +59,7 @@ const Archive = () => {
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
       <main className="flex-grow">
-        <div className="container mx-auto px-4 py-8">
+        <div className="container mx-auto py-8">
           <div className="max-w-4xl mx-auto space-y-6">
             <div className="space-y-2">
               <h1 className="text-3xl md:text-4xl font-bold text-foreground">
@@ -73,9 +73,9 @@ const Archive = () => {
             <ArchiveSearch onSearch={handleSearch} />
 
             <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-              <TabsList className="grid w-full grid-cols-2 mb-6">
-                <TabsTrigger value="rapporter">Rapporter</TabsTrigger>
-                <TabsTrigger value="nyheter">Nyheter</TabsTrigger>
+              <TabsList className="mb-2 h-auto w-full justify-start gap-6 rounded-none border-b border-border bg-transparent p-0">
+                <TabsTrigger value="rapporter" className="rounded-none bg-transparent px-0 pb-2.5 text-[15px] shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-2px_0_hsl(var(--foreground))]">Rapporter</TabsTrigger>
+                <TabsTrigger value="nyheter" className="rounded-none bg-transparent px-0 pb-2.5 text-[15px] shadow-none data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-[inset_0_-2px_0_hsl(var(--foreground))]">Nyheter</TabsTrigger>
               </TabsList>
               
               <TabsContent value="rapporter">
@@ -93,7 +93,7 @@ const Archive = () => {
                 {isLoading ? (
                   <div className="space-y-4">
                     {[1, 2, 3].map((i) => (
-                      <Card key={i} className="p-6">
+                      <Card key={i} className="rounded-none border-0 border-b border-border bg-transparent px-0 py-6 shadow-none">
                         <div className="space-y-3">
                           <div className="flex items-center space-x-2">
                             <Skeleton className="h-6 w-32" />
@@ -120,10 +120,10 @@ const Archive = () => {
                         )}
                         {reports.map((report) => (
                       <Link key={report.id} to={`/rapport/${report.type}/${report.date}`}>
-                        <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer group">
+                        <Card className="rounded-none border-0 border-b border-border bg-transparent px-0 py-6 shadow-none group">
                             <div className="space-y-3">
                               <div className="flex items-center space-x-2">
-                                <Badge variant="outline" className="bg-primary/10 text-primary border-primary/20">
+                                <Badge variant="outline" className="rounded-none border-0 bg-transparent p-0 text-[13px] font-semibold text-primary">
                                   Daglig rapport
                                 </Badge>
                                 <span className="text-sm text-muted-foreground">
@@ -137,7 +137,7 @@ const Archive = () => {
                                 {report.content}
                               </p>
                               <span className="text-sm text-primary font-medium inline-flex items-center gap-1">
-                                Läs rapporten <ArrowRight className="w-3 h-3" />
+                                Läs rapporten
                               </span>
                             </div>
                           </Card>

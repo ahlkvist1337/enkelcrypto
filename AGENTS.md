@@ -6,9 +6,9 @@
 - GuideRecommendation uses existing public guide routes and lightweight keyword matching, keeping recommendations deterministic without AI calls.
 
 - Keep tech-theme colours in src/index.css semantic light/dark tokens; preserve the violet/white brand mark independently so theme changes do not alter the logo.
-- Use the shared portal navigation as a fixed desktop rail and a compact mobile header; keep page offsets in src/index.css so every existing page shares the shell.
-- Arrange the homepage as report/news, unified market metrics, then chart/calculator sections; retain all content while making reading and market tasks distinct.
+- Header is a newspaper-style top masthead (date line, wordmark, text nav) shared by every page; page width comes from .paper and the Tailwind container (both 1180px) so all pages align.
+- Homepage reads like a front page: price line, intro, lead report beside latest news and calculator, then Marknaden (table + chart + movers), Nyheter, newsletter; sections are separated by .section-head rules, not cards.
 
 - Keep calculator controls compact and use a two-column interior only when the available width supports it; preserve conversion logic and accessible touch targets.
 
-- Use flat neutral report surfaces, rule-separated summaries and inline guide links; avoid decorative icon boxes and tinted navigation pills to keep reading distinct from app controls.
+- Use flat lists and tables with hairline rules, IBM Plex Sans with Plex Mono for numbers, and violet only for the logo and text links; avoid card grids, badges, icon boxes, emojis and arrow icons so the site does not look template-generated.

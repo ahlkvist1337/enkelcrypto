@@ -1,17 +1,17 @@
 import { NavLink } from "@/components/NavLink";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Settings, LogOut, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navigation = [
-  { to: "/", label: "Hem" },
+  { to: "/", label: "Startsidan" },
   { to: "/arkiv", label: "Arkiv" },
   { to: "/veckorapporter", label: "Veckorapporter" },
   { to: "/guider", label: "Guider" },
-  { to: "/om", label: "Om" },
+  { to: "/om", label: "Om oss" },
 ];
 
 export const Header = () => {
@@ -19,23 +19,31 @@ export const Header = () => {
   const { user, isAdmin, signOut } = useAuth();
   const navigate = useNavigate();
   const handleSignOut = async () => { await signOut(); navigate("/"); };
-  const links = <>{navigation.map(({to, label}) => <NavLink key={to} to={to} className="portal-nav-link" activeClassName="portal-nav-active" onClick={() => setMobileMenuOpen(false)}>{label}</NavLink>)}
-    {isAdmin && <NavLink to="/admin" className="portal-nav-link" activeClassName="portal-nav-active"><Settings className="h-4 w-4" />Admin</NavLink>}
-    {user && <Button variant="ghost" size="sm" onClick={handleSignOut}><LogOut className="h-4 w-4" />Logga ut</Button>}</>;
-  return <header className="portal-navigation">
-    <div className="portal-navigation-inner">
-      <NavLink to="/" className="flex shrink-0 items-center gap-2.5">
-        <div className="brand-mark flex h-9 w-9 shrink-0 items-center lg:h-8 lg:w-8 justify-center rounded-xl"><span className="text-xl font-bold">₿</span></div>
-        <span className="whitespace-nowrap text-lg font-bold tracking-tight lg:text-base">EnkelCrypto</span>
-      </NavLink>
-      <div className="hidden lg:block"><p className="mb-4 mt-12 text-[10px] font-semibold uppercase tracking-[.2em] text-muted-foreground">Utforska</p><nav aria-label="Huvudmeny" className="flex flex-col gap-1.5">{links}</nav></div>
-      <nav aria-label="Huvudmeny" className="hidden md:flex lg:hidden items-center gap-1">{links}</nav>
-      <div className="hidden lg:mt-auto lg:block">
-        <Link to="/guider" className="mb-6 block border-t border-border py-5"><p className="text-sm font-semibold">Ny inom krypto?</p><p className="mt-1 text-xs leading-5 text-muted-foreground">Börja med våra enkla guider.</p><span className="mt-3 flex items-center gap-2 text-xs font-semibold text-primary">Kom igång <ArrowUpRight className="h-3 w-3" /></span></Link>
-        <div className="flex items-center justify-between border-t border-border pt-4"><span className="text-xs text-muted-foreground">Utseende</span><ThemeToggle /></div>
+  const today = new Date().toLocaleDateString("sv-SE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const close = () => setMobileMenuOpen(false);
+  const links = <>
+    {navigation.map(({ to, label }) => <NavLink key={to} to={to} end={to === "/"} className="nav-link" activeClassName="nav-active" onClick={close}>{label}</NavLink>)}
+    {isAdmin && <NavLink to="/admin" className="nav-link" activeClassName="nav-active" onClick={close}>Admin</NavLink>}
+    {user && <button type="button" className="nav-link text-left" onClick={handleSignOut}>Logga ut</button>}
+  </>;
+  return <header className="border-b border-border bg-background">
+    <div className="paper">
+      <div className="flex items-center justify-between gap-4 border-b border-border py-2 text-xs text-muted-foreground">
+        <span className="first-letter:uppercase">{today}</span>
+        <span className="hidden sm:inline">Om kryptomarknaden, på svenska som går att förstå</span>
       </div>
-      <div className="flex items-center gap-1 lg:hidden"><ThemeToggle /><Button className="md:hidden" variant="ghost" size="icon" aria-label={mobileMenuOpen ? "Stäng meny" : "Öppna meny"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>{mobileMenuOpen ? <X /> : <Menu />}</Button></div>
+      <div className="flex items-center justify-between gap-6 pt-5 md:pt-6">
+        <NavLink to="/" className="flex shrink-0 items-center gap-3" aria-label="EnkelCrypto, till startsidan">
+          <div className="brand-mark flex h-9 w-9 shrink-0 items-center justify-center rounded-md"><span className="text-xl font-bold">₿</span></div>
+          <span className="whitespace-nowrap text-[26px] font-semibold tracking-[-0.03em] md:text-[30px]">EnkelCrypto</span>
+        </NavLink>
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          <Button className="md:hidden" variant="ghost" size="icon" aria-label={mobileMenuOpen ? "Stäng meny" : "Öppna meny"} aria-expanded={mobileMenuOpen} onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>{mobileMenuOpen ? <X /> : <Menu />}</Button>
+        </div>
+      </div>
+      <nav aria-label="Huvudmeny" className="mt-3 hidden items-center gap-7 md:flex">{links}</nav>
+      {mobileMenuOpen && <nav aria-label="Mobilmeny" className="mt-3 flex flex-col border-t border-border md:hidden">{links}</nav>}
     </div>
-    {mobileMenuOpen && <nav aria-label="Mobilmeny" className="grid gap-1 border-t border-border p-3 md:hidden">{links}</nav>}
   </header>;
 };

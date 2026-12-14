@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/hooks/use-toast";
-import { Copy, Check, Bitcoin, Coins } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Tooltip,
@@ -14,13 +13,12 @@ import {
 const QRCode = ({ value, size = 160 }: { value: string; size?: number }) => {
   if (!value) return null;
   return (
-    <div className="rounded-xl bg-white p-3 shadow-sm">
+    <div className="rounded-sm bg-white p-2">
       <img
         src={`https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(value)}&bgcolor=ffffff&color=000000&margin=1`}
         alt={`QR-kod för ${value}`}
         width={size}
         height={size}
-        className="rounded-md"
         loading="lazy"
       />
     </div>
@@ -43,7 +41,7 @@ const CopyButton = ({ text }: { text: string }) => {
 
   return (
     <Button
-      variant={copied ? "secondary" : "default"}
+      variant="outline"
       size="sm"
       onClick={handleCopy}
       className="gap-1.5 transition-all duration-200"
@@ -84,29 +82,19 @@ export const DonationSection = () => {
 
   return (
     <TooltipProvider>
-      <Card className="border-primary/20 overflow-hidden">
-        <CardHeader className="pb-3">
-          <CardTitle className="text-xl flex items-center gap-2">
-            <div className="flex items-center justify-center h-8 w-8 rounded-full bg-primary/10">
-              <Coins className="h-4.5 w-4.5 text-primary" />
-            </div>
-            Stöd EnkelCrypto
-          </CardTitle>
-          <p className="text-sm text-muted-foreground">
-            Gillar du EnkelCrypto? Stöd oss genom en kryptodonation!
-          </p>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <section aria-labelledby="stod-title">
+        <div className="section-head"><h2 id="stod-title">Stöd EnkelCrypto</h2></div>
+        <p className="text-sm leading-6 text-muted-foreground">
+          Sajten är gratis och utan betalvägg. Vill du hjälpa till att hålla den igång går det att skänka en slant i krypto.
+        </p>
+        <div>
+          <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {btcAddress && (
-              <div className="group flex flex-col items-center gap-4 p-5 rounded-xl border border-border bg-gradient-to-br from-[hsl(36,100%,97%)] to-[hsl(36,80%,92%)] dark:from-[hsl(36,40%,14%)] dark:to-[hsl(36,30%,10%)] transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[hsl(36,100%,50%)]/10">
+              <div className="flex flex-col items-center gap-3 border border-border p-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex items-center justify-center h-9 w-9 rounded-full bg-[hsl(36,100%,50%)]/15">
-                    <Bitcoin className="h-5 w-5 text-[hsl(36,100%,50%)]" />
-                  </div>
-                  <span className="font-semibold text-foreground">Bitcoin (BTC)</span>
+                  <span className="text-sm font-medium text-foreground">Bitcoin (BTC)</span>
                 </div>
-                <QRCode value={`bitcoin:${btcAddress}`} size={160} />
+                <QRCode value={`bitcoin:${btcAddress}`} size={128} />
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <code className="text-xs text-muted-foreground font-mono cursor-default">
@@ -121,14 +109,11 @@ export const DonationSection = () => {
               </div>
             )}
             {ethAddress && (
-              <div className="group flex flex-col items-center gap-4 p-5 rounded-xl border border-border bg-gradient-to-br from-[hsl(231,55%,97%)] to-[hsl(231,45%,92%)] dark:from-[hsl(231,30%,14%)] dark:to-[hsl(231,25%,10%)] transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[hsl(231,55%,60%)]/10">
+              <div className="flex flex-col items-center gap-3 border border-border p-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex items-center justify-center h-9 w-9 rounded-full bg-[hsl(231,55%,60%)]/15">
-                    <Coins className="h-5 w-5 text-[hsl(231,55%,60%)]" />
-                  </div>
-                  <span className="font-semibold text-foreground">Ethereum (ETH)</span>
+                  <span className="text-sm font-medium text-foreground">Ethereum (ETH)</span>
                 </div>
-                <QRCode value={`ethereum:${ethAddress}`} size={160} />
+                <QRCode value={`ethereum:${ethAddress}`} size={128} />
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <code className="text-xs text-muted-foreground font-mono cursor-default">
@@ -143,8 +128,8 @@ export const DonationSection = () => {
               </div>
             )}
           </div>
-        </CardContent>
-      </Card>
+        </div>
+      </section>
     </TooltipProvider>
   );
 };
