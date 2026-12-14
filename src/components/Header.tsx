@@ -30,7 +30,7 @@ export const Header = ({ marketStrip }: { marketStrip?: ReactNode }) => {
       </div>
       <div className="masthead-main">
         <NavLink to="/" className="flex shrink-0 items-center gap-3" aria-label="EnkelCrypto, till startsidan">
-          <div className="brand-mark flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px]"><span className="relative text-[22px] font-bold leading-none">₿</span></div>
+          <img src="/favicon.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0" />
           <span className="flex flex-col leading-none"><span className="whitespace-nowrap text-[26px] font-semibold tracking-[-0.035em] md:text-[30px]">Enkel<span className="text-primary">Crypto</span></span><span className="num mt-1.5 hidden text-[10.5px] uppercase tracking-[0.18em] text-muted-foreground sm:block">Kryptomarknaden på svenska</span></span>
         </NavLink>
         <nav aria-label="Huvudmeny" className="masthead-nav">{links}</nav>

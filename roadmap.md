@@ -15,3 +15,4 @@
 
 - [x] Replace the coin symbol with the Bitcoin mark and present the refined logo.
 - [x] Remove the small star above the coin from the logo candidates.
+- [x] Install the struck Bitcoin coin logo in the header and as the browser icon.

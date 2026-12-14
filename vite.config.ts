@@ -15,17 +15,29 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.svg"],
+      includeAssets: ["favicon.svg", "favicon.png", "favicon.ico", "apple-touch-icon.png"],
       manifest: {
         name: "EnkelCrypto",
         short_name: "EnkelCrypto",
         description: "Daglig kryptosammanfattning på svenska",
-        theme_color: "#8B5CF6",
+        theme_color: "#864E0E",
+        background_color: "#FAF7F2",
         icons: [
           {
-            src: "/favicon.svg",
-            sizes: "any",
-            type: "image/svg+xml"
+            src: "/icon-192.png",
+            sizes: "192x192",
+            type: "image/png"
+          },
+          {
+            src: "/icon-512.png",
+            sizes: "512x512",
+            type: "image/png"
+          },
+          {
+            src: "/icon-maskable-512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable"
           }
         ]
       },
