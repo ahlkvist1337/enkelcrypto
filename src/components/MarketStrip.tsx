@@ -4,7 +4,7 @@ type Coin = { price: number; change24h: number };
 export type MarketPrices = { bitcoin: Coin; ethereum: Coin };
 
 export function MarketStrip({ data, isLoading }: { data?: MarketPrices; isLoading?: boolean }) {
-  return <section aria-label="Marknadspuls" className="flex flex-wrap items-center gap-x-8 gap-y-2 border-b border-border py-2.5 text-[13px]">
+  return <section aria-label="Marknadspuls" className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-2 rounded-md border border-border bg-card px-4 py-2.5 text-[13px]">
     {(['bitcoin', 'ethereum'] as const).map((key) => {
       const coin = data?.[key];
       const validPrice = coin && Number.isFinite(coin.price) && coin.price > 0;

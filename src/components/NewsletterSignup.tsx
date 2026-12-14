@@ -29,7 +29,7 @@ export const NewsletterSignup = () => {
   };
 
   return (
-    <section aria-labelledby="newsletter-title" className="grid gap-6 border-y-2 border-foreground py-8 md:grid-cols-12 md:items-center">
+    <section aria-labelledby="newsletter-title" className="panel panel-lg grid gap-6 border-t-2 border-t-primary md:grid-cols-12 md:items-center">
       <div className="md:col-span-7">
         <h2 id="newsletter-title" className="text-2xl font-semibold tracking-[-0.02em] text-foreground">Veckorapporten, varje söndag</h2>
         <p className="mt-2 max-w-xl text-[15px] leading-6 text-muted-foreground">
