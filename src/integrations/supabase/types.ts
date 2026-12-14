@@ -24,6 +24,7 @@ export type Database = {
           updated_at: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -53,6 +54,7 @@ export type Database = {
           is_healthy: boolean
           status_code: number | null
         }
+        ComputedFields: never
         Insert: {
           checked_at?: string
           error_message?: string | null
@@ -82,6 +84,7 @@ export type Database = {
           ticker: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           ai_comment?: string | null
           coin_name: string
@@ -115,6 +118,7 @@ export type Database = {
           total_count: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           current_offset?: number
@@ -149,6 +153,7 @@ export type Database = {
           summary: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -185,6 +190,7 @@ export type Database = {
           started_at: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           articles_fetched?: number | null
           articles_saved?: number | null
@@ -217,6 +223,7 @@ export type Database = {
           status: string
           unsubscribe_token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -243,6 +250,7 @@ export type Database = {
           id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           attempt_number?: number
           created_at?: string
@@ -272,6 +280,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -297,6 +306,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
@@ -318,6 +328,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -337,7 +348,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_old_health_checks: { Args: never; Returns: undefined }
+      cleanup_old_health_checks: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       generate_slug: { Args: { title: string }; Returns: string }
       has_role: {
         Args: {
