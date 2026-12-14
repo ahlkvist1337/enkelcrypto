@@ -14,8 +14,8 @@ export function CryptoCalculator({ data, isLoading }: { data?: MarketPrices; isL
   const result = sekToCrypto(amount, price);
   const validPrice = price && Number.isFinite(price) && price > 0;
   return <Card className="p-5 md:p-6">
-    <div className="mb-5 flex items-start gap-3"><span className="rounded-lg bg-primary/10 p-2 text-primary"><ArrowRightLeft className="h-5 w-5" aria-hidden="true" /></span><div><h2 className="text-xl font-semibold">Vad är mina kronor värda?</h2><p className="mt-1 text-sm text-muted-foreground">Du behöver inte köpa en hel bitcoin.</p></div></div>
-    <div className="grid gap-6 md:grid-cols-2 md:items-center">
+    <div className="mb-5 flex items-start gap-3"><span className="rounded-lg bg-primary/10 p-2 text-primary"><ArrowRightLeft className="h-5 w-5" aria-hidden="true" /></span><div><h2 className="text-lg font-semibold">Vad är mina kronor värda?</h2><p className="mt-1 text-sm text-muted-foreground">Du behöver inte köpa en hel bitcoin.</p></div></div>
+    <div className="grid gap-6 xl:items-center">
       <div className="space-y-3"><label htmlFor="sek-amount" className="text-sm font-medium">Belopp i kronor (SEK)</label><Input id="sek-amount" inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} aria-describedby="conversion-note" className="h-12 text-lg tabular-nums" />
       <div className="flex flex-wrap gap-2">{[500, 1000, 5000].map(value => <Button key={value} type="button" variant="outline" size="sm" className="min-h-11" onClick={() => setAmount(String(value))}>{value.toLocaleString('sv-SE')} kr</Button>)}</div></div>
       <div className="rounded-xl bg-muted/50 p-4"><div className="mb-4 flex gap-2" role="group" aria-label="Välj kryptovaluta">{(['bitcoin', 'ethereum'] as const).map(key => <Button key={key} type="button" variant={coin === key ? 'default' : 'outline'} className="min-h-11 flex-1" aria-pressed={coin === key} onClick={() => setCoin(key)}>{key === 'bitcoin' ? 'Bitcoin' : 'Ethereum'}</Button>)}</div>

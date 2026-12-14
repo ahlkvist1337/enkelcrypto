@@ -31,7 +31,7 @@ export const NewsSection = () => {
     return (
       <div className="space-y-4">
         <h2 className="text-2xl font-bold text-foreground">Senaste Nyheterna</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[1, 2, 3].map((i) => (
             <Card key={i} className="p-5">
               <div className="space-y-2">
@@ -68,11 +68,11 @@ export const NewsSection = () => {
           Visa alla <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {news.map((item) => (
           <Link key={item.id} to={`/nyhet/${item.slug}`}>
             <Card
-              className="p-5 hover:shadow-lg transition-shadow cursor-pointer group h-full"
+              className="p-5 hover:shadow-md hover:border-primary/30 transition-all cursor-pointer group h-full"
             >
               {item.image_url && (
                 <div className="mb-3 -mx-5 -mt-5 overflow-hidden rounded-t-lg">

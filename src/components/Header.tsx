@@ -21,14 +21,14 @@ export const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           <NavLink to="/" className="flex items-center space-x-2">
-            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">₿</span>
+            <div className="h-8 w-8 rounded-lg brand-mark flex items-center justify-center">
+              <span className="font-bold text-lg">₿</span>
             </div>
             <span className="text-xl font-bold text-foreground">EnkelCrypto</span>
           </NavLink>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-4">
+          <nav className="hidden md:flex items-center space-x-6">
             <NavLink
               to="/"
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"

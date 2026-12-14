@@ -1,6 +1,5 @@
 # Roadmap
 
-- [x] Add a compact market strip and SEK calculator to the homepage.
-- [x] Improve daily and weekly reports with Snabbkoll, reading time and readable formatting.
-- [x] Add relevant guide recommendations to reports and news.
-- [x] Test calculations, summaries and the desktop/mobile reading experience.
+- [x] Update the light/dark palette and shared card styling in this draft.
+- [x] Rebalance homepage columns and refine guide presentation without changing content.
+- [x] Verify desktop/mobile layout, both themes, and existing tests.

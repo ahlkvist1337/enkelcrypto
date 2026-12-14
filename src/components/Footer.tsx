@@ -16,8 +16,8 @@ export const Footer = () => {
           {/* Brand */}
           <div className="space-y-4">
           <div className="flex items-center space-x-2">
-            <div className="h-6 w-6 rounded-md bg-primary flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-sm">₿</span>
+            <div className="h-6 w-6 rounded-md brand-mark flex items-center justify-center">
+              <span className="font-bold text-sm">₿</span>
             </div>
             <span className="font-semibold text-foreground">EnkelCrypto</span>
           </div>
