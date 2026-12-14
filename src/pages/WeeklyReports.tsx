@@ -99,7 +99,7 @@ const WeeklyReports = () => {
                     </Card>
                   ))
                 ) : (
-                  <Card className="p-12">
+                  <Card className="rounded-none border-0 border-y border-border bg-transparent px-0 py-10 shadow-none">
                     <div className="text-center space-y-2">
                       <p className="text-muted-foreground">
                         Inga veckorapporter tillgängliga ännu.

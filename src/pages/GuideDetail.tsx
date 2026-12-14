@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SEOHead } from "@/components/SEOHead";
-import { Card } from "@/components/ui/card";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { getGuide, guides } from "@/data/guides";
 import { formatSwedishDate } from "@/lib/dates";
@@ -65,12 +64,12 @@ const GuideDetail = () => {
                   </p>
                 )}
                 {s.terms && (
-                  <dl className="grid gap-3">
+                  <dl className="divide-y divide-border border-y border-border">
                     {s.terms.map((t) => (
-                      <Card key={t.term} className="p-4">
+                      <div key={t.term} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
                         <dt className="font-semibold text-foreground">{t.term}</dt>
-                        <dd className="text-muted-foreground mt-1">{t.definition}</dd>
-                      </Card>
+                        <dd className="text-muted-foreground">{t.definition}</dd>
+                      </div>
                     ))}
                   </dl>
                 )}

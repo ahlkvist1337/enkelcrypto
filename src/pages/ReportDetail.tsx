@@ -113,10 +113,7 @@ const ReportDetail = () => {
                       <div className="flex flex-wrap items-center gap-2">
                         <Badge 
                           variant="outline" 
-                          className={isWeekly 
-                            ? "bg-accent/10 text-accent border-accent/20"
-                            : "bg-primary/10 text-primary border-primary/20"
-                          }
+                          className="rounded-none border-0 bg-transparent p-0 text-[13px] font-semibold text-primary"
                         >
                           {isWeekly ? 'Veckorapport' : 'Daglig rapport'}
                         </Badge>
